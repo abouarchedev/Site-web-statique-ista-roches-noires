@@ -1,0 +1,4361 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ISTA Roches Noires</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Tajawal:wght@300;400;700&family=Almarai:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* -----------------------
+       Global / Typography
+       ----------------------- */
+      :root {
+        --navy: #0b2b4a;
+        --gold: #fca311;
+        --soft-bg: #f6f8fb;
+        --muted: #6b7280;
+        --glass: rgba(255, 255, 255, 0.65);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Poppins", "Roboto", sans-serif;
+        background: var(--soft-bg);
+        color: #0b1730;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        line-height: 1.5;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      .container-xl {
+        max-width: 1150px;
+      }
+
+      /* -----------------------
+       Navbar (school style)
+       ----------------------- */
+      .topbar {
+        background: linear-gradient(90deg, var(--navy), #072036);
+        color: #fff;
+      }
+      .navbar .navbar-brand {
+        color: #fff;
+        font-weight: 700;
+        font-size: 1.15rem;
+        letter-spacing: 0.3px;
+      }
+      .navbar .nav-link {
+        color: rgba(255, 255, 255, 0.92);
+        font-weight: 500;
+      }
+      .navbar .nav-link:hover {
+        color: var(--gold);
+      }
+      .navbar {
+        padding: 0.6rem 0;
+      }
+
+      /* -----------------------
+       Announcement ticker
+       ----------------------- */
+      .announcement {
+        background: #fff;
+        border-left: 4px solid var(--gold);
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 0 6px 18px rgba(11, 27, 42, 0.06);
+        margin-top: 0.75rem;
+        margin-bottom: 1.25rem;
+        border-radius: 10px;
+      }
+      .ticker {
+        overflow: hidden;
+        white-space: nowrap;
+        flex: 1;
+        position: relative;
+        font-weight: 600;
+        color: #0b2340;
+      }
+      /* CSS marquee (no JS) */
+      .ticker .move {
+        display: inline-block;
+        padding-left: 100%;
+        animation: scroll-left 18s linear infinite;
+      }
+      @keyframes scroll-left {
+        0% {
+          transform: translateX(0%);
+        }
+        100% {
+          transform: translateX(-100%);
+        }
+      }
+
+      /* -----------------------
+       Hero (big, authoritative)
+       ----------------------- */
+      .hero {
+        background: linear-gradient(
+            180deg,
+            rgba(11, 27, 42, 0.55),
+            rgba(11, 27, 42, 0.55)
+          ),
+          url(img/ista_rn.png) center/cover no-repeat;
+        min-height: 56vh;
+        display: flex;
+        align-items: center;
+        color: #fff;
+        border-bottom-left-radius: 28px;
+        border-bottom-right-radius: 28px;
+        box-shadow: 0 8px 30px rgba(11, 27, 42, 0.18);
+        margin-bottom: 28px;
+      }
+      .hero .hero-inner {
+        display: flex;
+        gap: 28px;
+        flex-wrap: wrap;
+        width: 100%;
+        align-items: center;
+      }
+      .crest {
+        width: 120px;
+        height: 120px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.06);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .crest img {
+        max-width: 92%;
+        max-height: 92%;
+        display: block;
+      }
+      .hero h1 {
+        font-size: 2.1rem;
+        margin: 0;
+        line-height: 1.05;
+        font-weight: 700;
+      }
+      .hero p.lead {
+        color: #f1f5f9;
+        margin-top: 8px;
+        font-weight: 500;
+        opacity: 0.95;
+      }
+
+      /* -----------------------
+       Quick links (tiles)
+       ----------------------- */
+      .quick-links {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 16px;
+      }
+      .qtile {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.6),
+          rgba(255, 255, 255, 0.5)
+        );
+        border-radius: 12px;
+        padding: 18px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 0 6px 24px rgba(12, 22, 38, 0.06);
+        transition: transform 0.22s, box-shadow 0.22s;
+      }
+      .qtile:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 40px rgba(12, 22, 38, 0.12);
+      }
+      .qicon {
+        width: 46px;
+        height: 46px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--gold), #ffb86b);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #072036;
+        font-weight: 700;
+        box-shadow: 0 6px 18px rgba(252, 163, 17, 0.18);
+        flex-shrink: 0;
+      }
+      .qtitle {
+        font-weight: 600;
+        font-size: 0.97rem;
+      }
+      .qsub {
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      /* -----------------------
+       Content blocks / news
+       ----------------------- */
+      .card-surface {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.85),
+          rgba(255, 255, 255, 0.8)
+        );
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 10px 30px rgba(11, 27, 42, 0.06);
+        border: 1px solid rgba(11, 27, 42, 0.04);
+      }
+
+      .news-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px;
+      }
+      .news-item img {
+        width: 100%;
+        height: 140px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      .news-meta {
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+
+      /* -----------------------
+       Programs / filières list
+       ----------------------- */
+      .programs {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+      .prog {
+        padding: 18px;
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: 0 8px 24px rgba(11, 27, 42, 0.04);
+      }
+
+      /* -----------------------
+       Events mini calendar style
+       ----------------------- */
+      .event {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        padding: 12px;
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: 0 8px 16px rgba(11, 27, 42, 0.04);
+      }
+      .evt-date {
+        min-width: 62px;
+        text-align: center;
+        border-radius: 8px;
+        padding: 8px;
+        background: linear-gradient(180deg, var(--gold), #ffb86b);
+        color: #072036;
+        font-weight: 700;
+      }
+      .evt-body {
+        font-size: 0.95rem;
+        color: #0b1730;
+      }
+
+      /* -----------------------
+       Forms (inscription)
+       ----------------------- */
+      .form-card {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 20px;
+        border-radius: 12px;
+        background: var(--glass);
+        box-shadow: 0 10px 30px rgba(11, 27, 42, 0.08);
+        border: 1px solid rgba(11, 27, 42, 0.05);
+      }
+
+      /* -----------------------
+       Footer
+       ----------------------- */
+      footer {
+        background: #071626;
+        color: #cfe6ff;
+        padding: 48px 0 80px;
+        margin-top: 36px;
+        border-top-left-radius: 24px;
+        border-top-right-radius: 24px;
+      }
+      footer small {
+        color: #9fb6cf;
+        display: block;
+        margin-top: 10px;
+      }
+
+      /* Pulse animation for active status */
+      @keyframes pulse {
+        0% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      /* ==================== */
+      /* FILIÈRES ENHANCEMENTS - PURE CSS */
+      /* ==================== */
+
+      /* CSS-only filtering system */
+      .level-tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 2rem;
+      }
+
+      .level-tab {
+        background: rgba(11, 43, 74, 0.1);
+        color: var(--navy);
+        border: 2px solid rgba(11, 43, 74, 0.2);
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s;
+        display: inline-block;
+      }
+
+      .level-tab:hover {
+        background: rgba(11, 43, 74, 0.15);
+        transform: translateY(-2px);
+      }
+
+      .level-tab.active {
+        background: var(--navy);
+        color: white;
+        border-color: var(--navy);
+      }
+
+      /* Course code hover effects */
+      .course-code {
+        transition: all 0.2s ease;
+        cursor: pointer;
+      }
+
+      .course-code:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(11, 27, 42, 0.15) !important;
+      }
+
+      /* CSS-only filtering using :target */
+      .level-card {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+        transition: all 0.3s ease;
+      }
+
+      /* When TS tab is targeted, hide T cards */
+      #filter-ts:target ~ .programs-architecture .level-card.t {
+        display: none !important;
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      /* When T tab is targeted, hide TS cards */
+      #filter-t:target ~ .programs-architecture .level-card.ts {
+        display: none !important;
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      /* When all tab is targeted, show all cards */
+      #filter-all:target ~ .programs-architecture .level-card {
+        display: block !important;
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Hide the target anchors */
+      .filter-anchor {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+        height: 0;
+      }
+
+      /* Year badge animations */
+      .year-badge {
+        transition: all 0.3s ease;
+      }
+
+      .year-container:hover .year-badge {
+        transform: scale(1.05) rotate(5deg);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      }
+
+      /* Specialization hover effects */
+      .specialization,
+      .option {
+        transition: all 0.2s ease;
+      }
+
+      .specialization:hover,
+      .option:hover {
+        transform: translateY(-3px);
+      }
+
+      /* Pulse animation for active indicators */
+      @keyframes gentle-pulse {
+        0% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.7;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      .level-indicator {
+        animation: gentle-pulse 3s infinite;
+      }
+
+      /* Responsive tweaks */
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 1.5rem;
+        }
+        .crest {
+          width: 92px;
+          height: 92px;
+        }
+        .announcement {
+          margin: 8px 8px 18px;
+        }
+
+        /* Responsive adjustments for the new layout */
+        .year-header {
+          flex-direction: column;
+          align-items: flex-start !important;
+          gap: 12px !important;
+        }
+
+        .year-header > div:last-child {
+          margin-left: 0 !important;
+          margin-top: 8px;
+        }
+
+        .course-grid {
+          grid-template-columns: repeat(2, 1fr) !important;
+        }
+
+        .option-header {
+          flex-direction: column;
+          align-items: flex-start !important;
+          gap: 8px !important;
+        }
+
+        .level-tabs {
+          justify-content: center;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .course-grid {
+          grid-template-columns: 1fr !important;
+        }
+
+        .level-tab {
+          padding: 8px 16px;
+          font-size: 0.9rem;
+        }
+      }
+
+      /* Additional form enhancements */
+      .form-control:focus,
+      .form-select:focus {
+        border-color: var(--gold);
+        box-shadow: 0 0 0 0.25rem rgba(252, 163, 17, 0.25);
+      }
+      .btn[type="submit"]:hover {
+        background: linear-gradient(135deg, #ffb86b, var(--gold));
+        transform: translateY(-2px);
+        transition: all 0.2s ease;
+      }
+      .btn[type="reset"]:hover {
+        border-color: var(--muted);
+        color: var(--navy);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <header class="topbar pb-2">
+      <div
+        class="container-xl d-flex align-items-center justify-content-between py-2"
+      >
+        <div class="d-flex align-items-center gap-3">
+          <!-- small logo placeholder -->
+          <div
+            style="
+              width: 56px;
+              height: 56px;
+              border-radius: 9px;
+              background: #fff;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              overflow: hidden;
+            "
+          >
+            <img
+              src="img/Logoofppt.png"
+              alt="crest"
+              style="width: 90%; height: auto; display: block"
+            />
+          </div>
+          <div>
+            <div style="font-weight: 700; color: #fff; font-size: 1.05rem">
+              ISTA ROCHES NOIRES
+            </div>
+            <div style="font-size: 0.9rem; color: #cfe6ff">
+              Institut spécialisé • Casablanca
+            </div>
+          </div>
+        </div>
+
+        <nav class="navbar navbar-expand-lg p-0" aria-label="Main navigation">
+          <div class="container-fluid p-0">
+            <button
+              class="navbar-toggler ms-auto"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#mainNav"
+              aria-controls="mainNav"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <span
+                class="navbar-toggler-icon"
+                style="filter: invert(1)"
+              ></span>
+            </button>
+            <div
+              class="collapse navbar-collapse justify-content-end"
+              id="mainNav"
+            >
+              <ul class="navbar-nav gap-3">
+                <li class="nav-item">
+                  <a class="nav-link" href="#accueil">Accueil</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#services">Services</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#documents">Documents</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#filiere">Filières</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#contact">Contact</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <div class="container-xl">
+        <div class="announcement">
+          <strong style="color: #0b1730">Annonce :</strong>
+          <div class="ticker" aria-hidden="true">
+            <div class="move">
+              Rentrée 2025: Les inscriptions commencent le 15 septembre •
+              Journée portes ouvertes : 02/09/2025 • Téléchargez le calendrier
+              des vacances 2025/2026 • Formation DÉVELOPPEMENT DIGITAL :
+              nouvelles sessions à partir d'octobre —
+            </div>
+          </div>
+          <a
+            href="#documents"
+            class="btn btn-sm"
+            style="
+              background: var(--navy);
+              color: #fff;
+              border-radius: 8px;
+              font-weight: 600;
+            "
+            >Tous les documents</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <main>
+      <section id="accueil" class="hero">
+        <div class="container-xl hero-inner">
+          <div class="crest" aria-hidden="true">
+            <img src="img/Logoofppt.png" alt="Crest" />
+          </div>
+          <div style="max-width: 780px">
+            <h1>Portail Officiel — ISTA Roches Noires</h1>
+            <p class="lead">
+              Formation professionnelle de qualité. Programmes techniques &
+              spécialisés, stages en entreprise, insertion professionnelle —
+              Casablanca.
+            </p>
+            <div class="mt-3 d-flex gap-2 flex-wrap">
+              <a
+                href="#inscription"
+                class="btn"
+                style="
+                  background: var(--gold);
+                  color: #072036;
+                  font-weight: 700;
+                  border-radius: 10px;
+                  padding: 10px 18px;
+                "
+                >S'inscrire / Se connecter</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUICK LINKS -->
+      <section id="services">
+        <div class="container-xl">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="section-title" style="text-align: left; margin: 0">
+              Raccourcis rapides
+            </h2>
+            <small style="color: var(--muted)"
+              >Outils et ressources pour les stagiaires</small
+            >
+          </div>
+
+          <div class="quick-links">
+            <a class="qtile" href="#documents">
+              <div class="qicon">PDF</div>
+              <div>
+                <div class="qtitle">Documents & Calendriers</div>
+                <div class="qsub">Télécharger les PDF officiels</div>
+              </div>
+            </a>
+
+            <a class="qtile" href="#emploi">
+              <div class="qicon">📅</div>
+              <div>
+                <div class="qtitle">Emploi du Temps</div>
+                <div class="qsub">Planning hebdomadaire</div>
+              </div>
+            </a>
+
+            <a class="qtile" href="#filiere">
+              <div class="qicon">🎓</div>
+              <div>
+                <div class="qtitle">Filières & Programmes</div>
+                <div class="qsub">1ère • 2ème • 3ème année</div>
+              </div>
+            </a>
+
+            <a class="qtile" href="#more">
+              <div class="qicon">ℹ️</div>
+              <div>
+                <div class="qtitle">Informations importantes</div>
+                <div class="qsub">Météo • Nombre visiteurs</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- DOCUMENTS / NEWS -->
+      <section id="documents">
+        <div class="container-xl">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="section-title" style="text-align: left; margin: 0">
+              Calendrier & Actualités
+            </h2>
+            <small style="color: var(--muted)"
+              >Téléchargements récents & annonces</small
+            >
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <div class="card-surface">
+                <h5 style="margin-bottom: 12px">
+                  Calendrier des vacances 2025/2026
+                </h5>
+                <p style="color: var(--muted); margin-bottom: 14px">
+                  Téléchargez le calendrier officiel pour planifier l'année
+                  académique. (Format PDF — disponible prochainement).
+                </p>
+                <div class="d-flex gap-2 flex-wrap">
+                  <a
+                    href="L'emploi du temps/Calendrier des vacances 2025-2026.pdf"
+                    class="btn"
+                    style="
+                      background: var(--gold);
+                      color: #072036;
+                      font-weight: 700;
+                      border-radius: 10px;
+                    "
+                    >Télécharger le calendrier</a
+                  >
+                  <a
+                    href="https://www.ofppt.ma/fr/calendrier-des-vacances"
+                    class="btn btn-outline-secondary"
+                    style="border-radius: 10px"
+                    >Consulter en ligne</a
+                  >
+                </div>
+              </div>
+
+              <div class="mt-4">
+                <h6 style="margin-bottom: 12px; font-weight: 700">
+                  Actualités récentes
+                </h6>
+                <div class="news-grid">
+                  <!-- News item 1 -->
+                  <article class="card-surface news-item">
+                    <img src="img/journal.png" alt="news" />
+                    <div style="padding-top: 10px">
+                      <strong
+                        >Journée portes ouvertes — 02 Septembre 2025</strong
+                      >
+                      <div class="news-meta">
+                        Publié le 10 août 2025 • Événement
+                      </div>
+                      <p
+                        style="
+                          margin-top: 8px;
+                          color: var(--muted);
+                          font-size: 0.95rem;
+                        "
+                      >
+                        Rencontrez les équipes pédagogiques et découvrez les
+                        filières. Inscriptions sur place.
+                      </p>
+                    </div>
+                  </article>
+
+                  <!-- News item 2 -->
+                  <article class="card-surface news-item">
+                    <img src="img/journal.png" alt="news" />
+                    <div style="padding-top: 10px">
+                      <strong
+                        >Lancement nouvelle session Développement
+                        Digital</strong
+                      >
+                      <div class="news-meta">Publié le 02 juillet 2025</div>
+                      <p
+                        style="
+                          margin-top: 8px;
+                          color: var(--muted);
+                          font-size: 0.95rem;
+                        "
+                      >
+                        Programme remanié pour inclure modules pratiques et
+                        stages en entreprise.
+                      </p>
+                    </div>
+                  </article>
+
+                  <!-- News item 3 -->
+                  <article class="card-surface news-item">
+                    <img src="img/journal.png" alt="news" />
+                    <div style="padding-top: 10px">
+                      <strong>Calendrier EFM Régionaux publié</strong>
+                      <div class="news-meta">Publié le 15 juin 2025</div>
+                      <p
+                        style="
+                          margin-top: 8px;
+                          color: var(--muted);
+                          font-size: 0.95rem;
+                        "
+                      >
+                        Consultez les dates par région et téléchargez les
+                        documents officiels.
+                      </p>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right column: Events & Quick docs -->
+            <div class="col-lg-5">
+              <div class="card-surface mb-3">
+                <h6 style="margin-bottom: 10px; font-weight: 700">
+                  Évènements à venir
+                </h6>
+                <div class="d-flex flex-column gap-3">
+                  <div class="event">
+                    <div class="evt-date">
+                      02<br /><small
+                        style="
+                          display: block;
+                          font-size: 0.7rem;
+                          margin-top: 4px;
+                        "
+                        >Sep</small
+                      >
+                    </div>
+                    <div class="evt-body">
+                      <strong>Journée portes ouvertes</strong>
+                      <div style="color: var(--muted)">
+                        10:00 - 15:00 • Campus principal
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="event">
+                    <div class="evt-date">
+                      15<br /><small
+                        style="
+                          display: block;
+                          font-size: 0.7rem;
+                          margin-top: 4px;
+                        "
+                        >Oct</small
+                      >
+                    </div>
+                    <div class="evt-body">
+                      <strong>Début des sessions (Digital)</strong>
+                      <div style="color: var(--muted)">
+                        Inscription obligatoire
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="event">
+                    <div class="evt-date">
+                      20<br /><small
+                        style="
+                          display: block;
+                          font-size: 0.7rem;
+                          margin-top: 4px;
+                        "
+                        >Nov</small
+                      >
+                    </div>
+                    <div class="evt-body">
+                      <strong>Atelier insertion professionnelle</strong>
+                      <div style="color: var(--muted)">
+                        CV workshop & simulation d'entretien
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EMPLOI DU TEMPS (UPDATED WITH ALL PDF LINKS V17 THROUGH V2) -->
+      <section id="emploi" style="padding-top: 32px">
+        <div class="container-xl">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="section-title" style="text-align: left; margin: 0">
+              Emploi du Temps
+            </h2>
+            <small style="color: var(--muted)"
+              >Téléchargez les versions officielles</small
+            >
+          </div>
+
+          <div class="card-surface">
+            <div style="overflow: auto">
+              <table class="table table-borderless" style="min-width: 680px">
+                <thead>
+                  <tr style="border-bottom: 1px solid rgba(11, 27, 42, 0.06)">
+                    <th style="width: 70%">Titre</th>
+                    <th style="width: 30%">Télécharger</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- NEW: VERSION 17 (most recent - 12 Janvier 2026) -->
+                  <tr>
+                    <td>
+                      <strong
+                        >Emploi du Temps des Sections — Version 17 (à partir du
+                        12 JANVIER 2026)</strong
+                      >
+                    </td>
+                    <td>
+                      <a
+                        href="L'emploi du temps/Emploi du Temps V17 2026.pdf"
+                        class="btn btn-sm"
+                        style="
+                          background: var(--gold);
+                          color: #072036;
+                          font-weight: 600;
+                          border-radius: 8px;
+                        "
+                        >Télécharger PDF</a
+                      >
+                    </td>
+                  </tr>
+
+                  <!-- EXISTING: VERSION 16 (5 Janvier 2026) -->
+                  <tr>
+                    <td>
+                      <strong
+                        >Emploi du Temps des Sections — Version 16 (à partir du
+                        5 JANVIER 2026)</strong
+                      >
+                    </td>
+                    <td>
+                      <a
+                        href="L'emploi du temps/Emploi du Temps V16 2026.pdf"
+                        class="btn btn-sm"
+                        style="
+                          background: var(--gold);
+                          color: #072036;
+                          font-weight: 600;
+                          border-radius: 8px;
+                        "
+                        >Télécharger PDF</a
+                      >
+                    </td>
+                  </tr>
+
+                  <!-- EXISTING: VERSION 15 (29 Décembre 2025) -->
+                  <tr>
+                    <td>
+                      <strong
+                        >Emploi du Temps des Sections — Version 15 (à partir du
+                        29 DECEMBRE 2025)</strong
+                      >
+                    </td>
+                    <td>
+                      <a
+                        href="L'emploi du temps/Emploi du Temps V15 2026.pdf"
+                        class="btn btn-sm"
+                        style="
+                          background: var(--gold);
+                          color: #072036;
+                          font-weight: 600;
+                          border-radius: 8px;
+                        "
+                        >Télécharger PDF</a
+                      >
+                    </td>
+                  </tr>
+
+                  <!-- EXISTING: VERSION 14 (22 Décembre 2025) -->
+                  <tr>
+                    <td>
+                      <strong
+                        >Emploi du Temps des Sections — Version 14 (à partir du
+                        22 DECEMBRE 2025)</strong
+                      >
+                    </td>
+                    <td>
+                      <a
+                        href="L'emploi du temps/Emploi du Temps V14 2025.pdf"
+                        class="btn btn-sm"
+                        style="
+                          background: var(--gold);
+                          color: #072036;
+                          font-weight: 600;
+                          border-radius: 8px;
+                        "
+                        >Télécharger PDF</a
+                      >
+                    </td>
+                  </tr>
+
+                  <!-- EXISTING: VERSION 13 (15 Décembre 2025) -->
+                  <tr>
+                    <td>
+                      <strong
+                        >Emploi du Temps des Sections — Version 13 (à partir du
+                        15 DECEMBRE 2025)</strong
+                      >
+                    </td>
+                    <td>
+                      <a
+                        href="L'emploi du temps/Emploi du Temps V13  2025.pdf"
+                        class="btn btn-sm"
+                        style="
+                          background: var(--gold);
+                          color: #072036;
+                          font-weight: 600;
+                          border-radius: 8px;
+                        "
+                        >Télécharger PDF</a
+                      >
+                    </td>
+                  </tr>
+
+                  <!-- EXISTING: VERSION 12 (1er Décembre 2025) -->
+                  <tr>
+                    <td>
+                      <strong
+                        >Emploi du Temps des Sections — Version 12 (à partir du
+                        01 DECEMBRE 2025)</strong
+                      >
+                    </td>
+                    <td>
+                      <a
+                        href="L'emploi du temps/Emploi du Temps V12 2025.pdf"
+                        class="btn btn-sm"
+                        style="
+                          background: var(--gold);
+                          color: #072036;
+                          font-weight: 600;
+                          border-radius: 8px;
+                        "
+                        >Télécharger PDF</a
+                      >
+                    </td>
+                  </tr>
+
+                  <!-- EXISTING: VERSION 11 (24 Novembre 2025) -->
+                  <tr>
+                    <td>
+                      <strong
+                        >Emploi du Temps des Sections — Version 11 (à partir du
+                        24 Novembre 2025)</strong
+                      >
+                    </td>
+                    <td>
+                      <a
+                        href="L'emploi du temps/Emploi du Temps V11 2025.pdf"
+                        class="btn btn-sm"
+                        style="
+                          background: var(--gold);
+                          color: #072036;
+                          font-weight: 600;
+                          border-radius: 8px;
+                        "
+                        >Télécharger PDF</a
+                      >
+                    </td>
+                  </tr>
+
+                  <!-- EXISTING: VERSION 10 (17 Novembre 2025) -->
+                  <tr>
+                    <td>
+                      <strong
+                        >Emploi du Temps des Sections — Version 10 (à partir du
+                        17 Novembre 2025)</strong
+                      >
+                    </td>
+                    <td>
+                      <a
+                        href="L'emploi du temps/Emploi du Temps V10 2025.pdf"
+                        class="btn btn-sm"
+                        style="
+                          background: var(--gold);
+                          color: #072036;
+                          font-weight: 600;
+                          border-radius: 8px;
+                        "
+                        >Télécharger PDF</a
+                      >
+                    </td>
+                  </tr>
+
+                  <!-- EXISTING: VERSION 9 (10 Novembre 2025) -->
+                  <tr>
+                    <td>
+                      <strong
+                        >Emploi du Temps des Sections — Version 9 (à partir du
+                        10 Novembre 2025)</strong
+                      >
+                    </td>
+                    <td>
+                      <a
+                        href="L'emploi du temps/Emploi du Temps V9 2025.pdf"
+                        class="btn btn-sm"
+                        style="
+                          background: var(--gold);
+                          color: #072036;
+                          font-weight: 600;
+                          border-radius: 8px;
+                        "
+                        >Télécharger PDF</a
+                      >
+                    </td>
+                  </tr>
+
+                  <!-- EXISTING: VERSION 8 (3 Novembre 2025) -->
+                  <tr>
+                    <td>
+                      <strong
+                        >Emploi du Temps des Sections — Version 8 (à partir du 3
+                        Novembre 2025)</strong
+                      >
+                    </td>
+                    <td>
+                      <a
+                        href="L'emploi du temps/Emploi du Temps V8 2025.pdf"
+                        class="btn btn-sm"
+                        style="
+                          background: var(--gold);
+                          color: #072036;
+                          font-weight: 600;
+                          border-radius: 8px;
+                        "
+                        >Télécharger PDF</a
+                      >
+                    </td>
+                  </tr>
+
+                  <!-- EXISTING: VERSION 7 (27 Octobre 2025) -->
+                  <tr>
+                    <td>
+                      <strong
+                        >Emploi du Temps des Sections — Version 7 (à partir du
+                        27 Octobre 2025)</strong
+                      >
+                    </td>
+                    <td>
+                      <a
+                        href="L'emploi du temps/Emploi du Temps V7 2025.pdf"
+                        class="btn btn-sm"
+                        style="
+                          background: var(--gold);
+                          color: #072036;
+                          font-weight: 600;
+                          border-radius: 8px;
+                        "
+                        >Télécharger PDF</a
+                      >
+                    </td>
+                  </tr>
+
+                  <!-- EXISTING: VERSION 6 (20 Octobre 2025) -->
+                  <tr>
+                    <td>
+                      <strong
+                        >Emploi du Temps des Sections — Version 6 (à partir du
+                        20 Octobre 2025)</strong
+                      >
+                    </td>
+                    <td>
+                      <a
+                        href="L'emploi du temps/Emploi du Temps V6 2025.pdf"
+                        class="btn btn-sm"
+                        style="
+                          background: var(--gold);
+                          color: #072036;
+                          font-weight: 600;
+                          border-radius: 8px;
+                        "
+                        >Télécharger PDF</a
+                      >
+                    </td>
+                  </tr>
+
+                  <!-- EXISTING: VERSION 5 (13 Octobre 2025) -->
+                  <tr>
+                    <td>
+                      <strong
+                        >Emploi du Temps des Sections — Version 5 (à partir du
+                        13 Octobre 2025)</strong
+                      >
+                    </td>
+                    <td>
+                      <a
+                        href="L'emploi du temps/Emploi du Temps V5 2025.pdf"
+                        class="btn btn-sm"
+                        style="
+                          background: var(--gold);
+                          color: #072036;
+                          font-weight: 600;
+                          border-radius: 8px;
+                        "
+                        >Télécharger PDF</a
+                      >
+                    </td>
+                  </tr>
+
+                  <!-- EXISTING: VERSION 4 (06 Octobre 2025) -->
+                  <tr>
+                    <td>
+                      <strong
+                        >Emploi du Temps des Sections — Version 4 (à partir du
+                        06 Octobre 2025)</strong
+                      >
+                    </td>
+                    <td>
+                      <a
+                        href="L'emploi du temps/Emploi du Temps V4 2025.pdf"
+                        class="btn btn-sm"
+                        style="
+                          background: var(--gold);
+                          color: #072036;
+                          font-weight: 600;
+                          border-radius: 8px;
+                        "
+                        >Télécharger PDF</a
+                      >
+                    </td>
+                  </tr>
+
+                  <!-- EXISTING: VERSION 3 (29 Sept 2025) -->
+                  <tr>
+                    <td>
+                      <strong
+                        >Emploi du Temps des Sections — Version 3 (à partir du
+                        29 Sept 2025)</strong
+                      >
+                    </td>
+                    <td>
+                      <a
+                        href="L'emploi du temps/Emploi du Temps V3 2025.pdf"
+                        class="btn btn-sm"
+                        style="
+                          background: var(--gold);
+                          color: #072036;
+                          font-weight: 600;
+                          border-radius: 8px;
+                        "
+                        >Télécharger PDF</a
+                      >
+                    </td>
+                  </tr>
+
+                  <!-- EXISTING: VERSION 2 (22 Sept 2025) -->
+                  <tr>
+                    <td>
+                      <strong
+                        >Emploi du Temps des Sections — Version 2 (à partir du
+                        22 Sept 2025)</strong
+                      >
+                    </td>
+                    <td>
+                      <a
+                        href="L'emploi du temps/Emploi du Temps V2 2025.pdf"
+                        class="btn btn-sm"
+                        style="
+                          background: var(--gold);
+                          color: #072036;
+                          font-weight: 600;
+                          border-radius: 8px;
+                        "
+                        >Télécharger PDF</a
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FILIÈRES - COMPLETE HIERARCHICAL RESTRUCTURING v2.0 (PURE CSS) -->
+      <section id="filiere" class="bg-light" style="padding-top: 44px">
+        <div class="container-xl">
+          <!-- ENHANCED HEADER WITH ICONOGRAPHY -->
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div style="display: flex; align-items: center; gap: 16px">
+              <div style="font-size: 2.5rem; line-height: 1">📚</div>
+              <div>
+                <h2
+                  class="section-title"
+                  style="text-align: left; margin: 0; line-height: 1.1"
+                >
+                  Architecture des Filières
+                </h2>
+              </div>
+            </div>
+            <div class="d-none d-md-block"></div>
+          </div>
+
+          <!-- PURE CSS FILTERING SYSTEM -->
+          <!-- Hidden anchors for CSS :target filtering -->
+          <div class="filter-anchor" id="filter-all"></div>
+          <div class="filter-anchor" id="filter-ts"></div>
+          <div class="filter-anchor" id="filter-t"></div>
+
+          <!-- ACADEMIC LEVEL NAVIGATION TABS (CSS-ONLY) -->
+          <div class="level-tabs mb-4">
+            <a href="#filter-all" class="level-tab active">Tous les Niveaux</a>
+            <a href="#filter-ts" class="level-tab"
+              >Technicien Spécialisé (TS)</a
+            >
+            <a href="#filter-t" class="level-tab">Technicien (T)</a>
+          </div>
+
+          <!-- MAIN CONTAINER - REORGANIZED BY YEAR -->
+          <div class="programs-architecture">
+            <!-- ==================== -->
+            <!-- 1ÈRE ANNÉE -->
+            <!-- ==================== -->
+            <div class="year-container" style="margin-bottom: 40px">
+              <!-- YEAR HEADER -->
+              <div
+                class="year-header"
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 16px;
+                  margin-bottom: 24px;
+                  padding-bottom: 16px;
+                  border-bottom: 3px solid #e63946;
+                  position: relative;
+                "
+              >
+                <div
+                  class="year-badge"
+                  style="
+                    width: 50px;
+                    height: 50px;
+                    border-radius: 12px;
+                    background: linear-gradient(135deg, #e63946, #ff6b6b);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: white;
+                    font-weight: 800;
+                    font-size: 1.4rem;
+                    box-shadow: 0 8px 20px rgba(230, 57, 70, 0.3);
+                    flex-shrink: 0;
+                  "
+                >
+                  1
+                </div>
+                <div>
+                  <h3
+                    style="
+                      margin: 0;
+                      font-weight: 800;
+                      color: var(--navy);
+                      font-size: 1.6rem;
+                    "
+                  >
+                    1ère Année :
+                  </h3>
+                </div>
+                <div style="margin-left: auto; display: flex; gap: 8px">
+                  <span
+                    class="level-indicator ts"
+                    style="
+                      background: linear-gradient(135deg, #457b9d, #1d3557);
+                      color: white;
+                      padding: 4px 12px;
+                      border-radius: 20px;
+                      font-size: 0.8rem;
+                      font-weight: 700;
+                    "
+                    >TS</span
+                  >
+                  <span
+                    class="level-indicator t"
+                    style="
+                      background: linear-gradient(135deg, #2a9d8f, #264653);
+                      color: white;
+                      padding: 4px 12px;
+                      border-radius: 20px;
+                      font-size: 0.8rem;
+                      font-weight: 700;
+                    "
+                    >T</span
+                  >
+                </div>
+              </div>
+
+              <!-- TWO-COLUMN LAYOUT FOR LEVELS -->
+              <div class="row g-4">
+                <!-- LEFT COL: NIVEAU TECHNICIEN SPÉCIALISÉ (TS) -->
+                <div class="col-lg-6">
+                  <div
+                    class="level-card ts"
+                    style="
+                      background: linear-gradient(
+                        180deg,
+                        rgba(69, 123, 157, 0.05),
+                        rgba(29, 53, 87, 0.02)
+                      );
+                      border-radius: 16px;
+                      padding: 24px;
+                      border-left: 6px solid #457b9d;
+                      height: 100%;
+                      box-shadow: 0 10px 30px rgba(11, 27, 42, 0.08);
+                    "
+                  >
+                    <div
+                      class="level-header"
+                      style="
+                        display: flex;
+                        align-items: center;
+                        gap: 12px;
+                        margin-bottom: 20px;
+                        padding-bottom: 12px;
+                        border-bottom: 2px dashed rgba(69, 123, 157, 0.3);
+                      "
+                    >
+                      <div
+                        style="
+                          width: 36px;
+                          height: 36px;
+                          border-radius: 8px;
+                          background: #457b9d;
+                          display: flex;
+                          align-items: center;
+                          justify-content: center;
+                          color: white;
+                          font-weight: 800;
+                          font-size: 0.9rem;
+                        "
+                      >
+                        TS
+                      </div>
+                      <h4
+                        style="
+                          margin: 0;
+                          font-weight: 800;
+                          color: #1d3557;
+                          font-size: 1.3rem;
+                        "
+                      >
+                        Niveau Technicien Spécialisé :
+                      </h4>
+                    </div>
+
+                    <!-- Spécialisation: Développement Digital -->
+                    <div class="specialization" style="margin-bottom: 24px">
+                      <div
+                        class="spec-header"
+                        style="
+                          display: flex;
+                          align-items: center;
+                          gap: 10px;
+                          margin-bottom: 14px;
+                          padding: 10px 14px;
+                          background: rgba(69, 123, 157, 0.1);
+                          border-radius: 10px;
+                        "
+                      >
+                        <div style="font-size: 1.2rem">💻</div>
+                        <h5
+                          style="
+                            margin: 0;
+                            font-weight: 700;
+                            color: #1d3557;
+                            font-size: 1.1rem;
+                          "
+                        >
+                          Développement Digital
+                        </h5>
+                      </div>
+                      <div
+                        class="course-grid"
+                        style="
+                          display: grid;
+                          grid-template-columns: repeat(2, 1fr);
+                          gap: 10px;
+                        "
+                      >
+                        <div
+                          class="course-code"
+                          style="
+                            background: white;
+                            padding: 14px;
+                            border-radius: 10px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 700;
+                            color: #1d3557;
+                            border: 2px solid rgba(69, 123, 157, 0.2);
+                          "
+                        >
+                          DEV-101
+                        </div>
+                        <div
+                          class="course-code"
+                          style="
+                            background: white;
+                            padding: 14px;
+                            border-radius: 10px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 700;
+                            color: #1d3557;
+                            border: 2px solid rgba(69, 123, 157, 0.2);
+                          "
+                        >
+                          DEV-102
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Spécialisation: Gestion des Entreprises -->
+                    <div class="specialization">
+                      <div
+                        class="spec-header"
+                        style="
+                          display: flex;
+                          align-items: center;
+                          gap: 10px;
+                          margin-bottom: 14px;
+                          padding: 10px 14px;
+                          background: rgba(69, 123, 157, 0.1);
+                          border-radius: 10px;
+                        "
+                      >
+                        <div style="font-size: 1.2rem">🏢</div>
+                        <h5
+                          style="
+                            margin: 0;
+                            font-weight: 700;
+                            color: #1d3557;
+                            font-size: 1.1rem;
+                          "
+                        >
+                          Gestion des Entreprises
+                        </h5>
+                      </div>
+                      <div
+                        class="course-grid"
+                        style="
+                          display: grid;
+                          grid-template-columns: repeat(3, 1fr);
+                          gap: 10px;
+                        "
+                      >
+                        <!-- GE Codes 101-109 -->
+                        <div
+                          class="course-code"
+                          style="
+                            background: white;
+                            padding: 12px 8px;
+                            border-radius: 8px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 700;
+                            color: #1d3557;
+                            border: 1px solid rgba(69, 123, 157, 0.15);
+                            font-size: 0.9rem;
+                          "
+                        >
+                          GE-101
+                        </div>
+                        <div
+                          class="course-code"
+                          style="
+                            background: white;
+                            padding: 12px 8px;
+                            border-radius: 8px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 700;
+                            color: #1d3557;
+                            border: 1px solid rgba(69, 123, 157, 0.15);
+                            font-size: 0.9rem;
+                          "
+                        >
+                          GE-102
+                        </div>
+                        <div
+                          class="course-code"
+                          style="
+                            background: white;
+                            padding: 12px 8px;
+                            border-radius: 8px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 700;
+                            color: #1d3557;
+                            border: 1px solid rgba(69, 123, 157, 0.15);
+                            font-size: 0.9rem;
+                          "
+                        >
+                          GE-103
+                        </div>
+                        <div
+                          class="course-code"
+                          style="
+                            background: white;
+                            padding: 12px 8px;
+                            border-radius: 8px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 700;
+                            color: #1d3557;
+                            border: 1px solid rgba(69, 123, 157, 0.15);
+                            font-size: 0.9rem;
+                          "
+                        >
+                          GE-104
+                        </div>
+                        <div
+                          class="course-code"
+                          style="
+                            background: white;
+                            padding: 12px 8px;
+                            border-radius: 8px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 700;
+                            color: #1d3557;
+                            border: 1px solid rgba(69, 123, 157, 0.15);
+                            font-size: 0.9rem;
+                          "
+                        >
+                          GE-105
+                        </div>
+                        <div
+                          class="course-code"
+                          style="
+                            background: white;
+                            padding: 12px 8px;
+                            border-radius: 8px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 700;
+                            color: #1d3557;
+                            border: 1px solid rgba(69, 123, 157, 0.15);
+                            font-size: 0.9rem;
+                          "
+                        >
+                          GE-106
+                        </div>
+                        <div
+                          class="course-code"
+                          style="
+                            background: white;
+                            padding: 12px 8px;
+                            border-radius: 8px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 700;
+                            color: #1d3557;
+                            border: 1px solid rgba(69, 123, 157, 0.15);
+                            font-size: 0.9rem;
+                          "
+                        >
+                          GE-107
+                        </div>
+                        <div
+                          class="course-code"
+                          style="
+                            background: white;
+                            padding: 12px 8px;
+                            border-radius: 8px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 700;
+                            color: #1d3557;
+                            border: 1px solid rgba(69, 123, 157, 0.15);
+                            font-size: 0.9rem;
+                          "
+                        >
+                          GE-108
+                        </div>
+                        <div
+                          class="course-code"
+                          style="
+                            background: white;
+                            padding: 12px 8px;
+                            border-radius: 8px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 700;
+                            color: #1d3557;
+                            border: 1px solid rgba(69, 123, 157, 0.15);
+                            font-size: 0.9rem;
+                          "
+                        >
+                          GE-109
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- RIGHT COL: NIVEAU TECHNICIEN (T) -->
+                <div class="col-lg-6">
+                  <div
+                    class="level-card t"
+                    style="
+                      background: linear-gradient(
+                        180deg,
+                        rgba(42, 157, 143, 0.05),
+                        rgba(38, 70, 83, 0.02)
+                      );
+                      border-radius: 16px;
+                      padding: 24px;
+                      border-left: 6px solid #2a9d8f;
+                      height: 100%;
+                      box-shadow: 0 10px 30px rgba(11, 27, 42, 0.08);
+                    "
+                  >
+                    <div
+                      class="level-header"
+                      style="
+                        display: flex;
+                        align-items: center;
+                        gap: 12px;
+                        margin-bottom: 20px;
+                        padding-bottom: 12px;
+                        border-bottom: 2px dashed rgba(42, 157, 143, 0.3);
+                      "
+                    >
+                      <div
+                        style="
+                          width: 36px;
+                          height: 36px;
+                          border-radius: 8px;
+                          background: #2a9d8f;
+                          display: flex;
+                          align-items: center;
+                          justify-content: center;
+                          color: white;
+                          font-weight: 800;
+                          font-size: 0.9rem;
+                        "
+                      >
+                        T
+                      </div>
+                      <h4
+                        style="
+                          margin: 0;
+                          font-weight: 800;
+                          color: #264653;
+                          font-size: 1.3rem;
+                        "
+                      >
+                        Niveau Technicien :
+                      </h4>
+                    </div>
+
+                    <!-- Spécialisation: Assistant Administratif -->
+                    <div class="specialization">
+                      <div
+                        class="spec-header"
+                        style="
+                          display: flex;
+                          align-items: center;
+                          gap: 10px;
+                          margin-bottom: 14px;
+                          padding: 10px 14px;
+                          background: rgba(42, 157, 143, 0.1);
+                          border-radius: 10px;
+                        "
+                      >
+                        <div style="font-size: 1.2rem">📋</div>
+                        <h5
+                          style="
+                            margin: 0;
+                            font-weight: 700;
+                            color: #264653;
+                            font-size: 1.1rem;
+                          "
+                        >
+                          Assistant Administratif
+                        </h5>
+                      </div>
+                      <div
+                        class="course-grid"
+                        style="
+                          display: grid;
+                          grid-template-columns: repeat(3, 1fr);
+                          gap: 10px;
+                        "
+                      >
+                        <div
+                          class="course-code"
+                          style="
+                            background: white;
+                            padding: 14px;
+                            border-radius: 10px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 700;
+                            color: #264653;
+                            border: 2px solid rgba(42, 157, 143, 0.2);
+                          "
+                        >
+                          AA-101
+                        </div>
+                        <div
+                          class="course-code"
+                          style="
+                            background: white;
+                            padding: 14px;
+                            border-radius: 10px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 700;
+                            color: #264653;
+                            border: 2px solid rgba(42, 157, 143, 0.2);
+                          "
+                        >
+                          AA-102
+                        </div>
+                        <div
+                          class="course-code"
+                          style="
+                            background: white;
+                            padding: 14px;
+                            border-radius: 10px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 700;
+                            color: #264653;
+                            border: 2px solid rgba(42, 157, 143, 0.2);
+                          "
+                        >
+                          AA-103
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ==================== -->
+            <!-- 2ÈME ANNÉE -->
+            <!-- ==================== -->
+            <div class="year-container" style="margin-bottom: 40px">
+              <!-- YEAR HEADER -->
+              <div
+                class="year-header"
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 16px;
+                  margin-bottom: 24px;
+                  padding-bottom: 16px;
+                  border-bottom: 3px solid #f4a261;
+                  position: relative;
+                "
+              >
+                <div
+                  class="year-badge"
+                  style="
+                    width: 50px;
+                    height: 50px;
+                    border-radius: 12px;
+                    background: linear-gradient(135deg, #f4a261, #e76f51);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: white;
+                    font-weight: 800;
+                    font-size: 1.4rem;
+                    box-shadow: 0 8px 20px rgba(244, 162, 97, 0.3);
+                    flex-shrink: 0;
+                  "
+                >
+                  2
+                </div>
+                <div>
+                  <h3
+                    style="
+                      margin: 0;
+                      font-weight: 800;
+                      color: var(--navy);
+                      font-size: 1.6rem;
+                    "
+                  >
+                    2ème Année :
+                  </h3>
+                </div>
+                <div style="margin-left: auto; display: flex; gap: 8px">
+                  <span
+                    class="level-indicator ts"
+                    style="
+                      background: linear-gradient(135deg, #457b9d, #1d3557);
+                      color: white;
+                      padding: 4px 12px;
+                      border-radius: 20px;
+                      font-size: 0.8rem;
+                      font-weight: 700;
+                    "
+                    >TS</span
+                  >
+                  <span
+                    class="level-indicator t"
+                    style="
+                      background: linear-gradient(135deg, #2a9d8f, #264653);
+                      color: white;
+                      padding: 4px 12px;
+                      border-radius: 20px;
+                      font-size: 0.8rem;
+                      font-weight: 700;
+                    "
+                    >T</span
+                  >
+                </div>
+              </div>
+
+              <!-- TWO-COLUMN LAYOUT FOR LEVELS -->
+              <div class="row g-4">
+                <!-- LEFT COL: NIVEAU TECHNICIEN SPÉCIALISÉ (TS) -->
+                <div class="col-lg-8">
+                  <div
+                    class="level-card ts"
+                    style="
+                      background: linear-gradient(
+                        180deg,
+                        rgba(69, 123, 157, 0.05),
+                        rgba(29, 53, 87, 0.02)
+                      );
+                      border-radius: 16px;
+                      padding: 24px;
+                      border-left: 6px solid #457b9d;
+                      height: 100%;
+                      box-shadow: 0 10px 30px rgba(11, 27, 42, 0.08);
+                    "
+                  >
+                    <div
+                      class="level-header"
+                      style="
+                        display: flex;
+                        align-items: center;
+                        gap: 12px;
+                        margin-bottom: 20px;
+                        padding-bottom: 12px;
+                        border-bottom: 2px dashed rgba(69, 123, 157, 0.3);
+                      "
+                    >
+                      <div
+                        style="
+                          width: 36px;
+                          height: 36px;
+                          border-radius: 8px;
+                          background: #457b9d;
+                          display: flex;
+                          align-items: center;
+                          justify-content: center;
+                          color: white;
+                          font-weight: 800;
+                          font-size: 0.9rem;
+                        "
+                      >
+                        TS
+                      </div>
+                      <h4
+                        style="
+                          margin: 0;
+                          font-weight: 800;
+                          color: #1d3557;
+                          font-size: 1.3rem;
+                        "
+                      >
+                        Niveau Technicien Spécialisé :
+                      </h4>
+                    </div>
+
+                    <!-- OPTION 1: Développement Digital option Web Full Stack -->
+                    <div class="option" style="margin-bottom: 24px">
+                      <div
+                        class="option-header"
+                        style="
+                          display: flex;
+                          align-items: center;
+                          gap: 10px;
+                          margin-bottom: 16px;
+                          padding: 12px 16px;
+                          background: linear-gradient(
+                            90deg,
+                            rgba(69, 123, 157, 0.15),
+                            rgba(29, 53, 87, 0.05)
+                          );
+                          border-radius: 12px;
+                          border-left: 5px solid #e63946;
+                        "
+                      >
+                        <div style="font-size: 1.3rem">🌐</div>
+                        <div>
+                          <h5
+                            style="
+                              margin: 0;
+                              font-weight: 800;
+                              color: #1d3557;
+                              font-size: 1.15rem;
+                            "
+                          >
+                            Développement Digital option Web Full Stack
+                          </h5>
+                          <div
+                            style="
+                              font-size: 0.85rem;
+                              color: #457b9d;
+                              margin-top: 4px;
+                            "
+                          >
+                            Full Stack Development • Frontend & Backend
+                          </div>
+                        </div>
+                      </div>
+                      <div
+                        class="course-grid"
+                        style="
+                          display: grid;
+                          grid-template-columns: repeat(2, 1fr);
+                          gap: 12px;
+                        "
+                      >
+                        <div
+                          class="course-code"
+                          style="
+                            background: linear-gradient(
+                              135deg,
+                              rgba(230, 57, 70, 0.1),
+                              rgba(255, 107, 107, 0.05)
+                            );
+                            padding: 16px;
+                            border-radius: 10px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 800;
+                            color: #e63946;
+                            border: 2px solid rgba(230, 57, 70, 0.2);
+                            font-size: 1rem;
+                          "
+                        >
+                          DEVOWFS-201
+                        </div>
+                        <div
+                          class="course-code"
+                          style="
+                            background: linear-gradient(
+                              135deg,
+                              rgba(230, 57, 70, 0.1),
+                              rgba(255, 107, 107, 0.05)
+                            );
+                            padding: 16px;
+                            border-radius: 10px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 800;
+                            color: #e63946;
+                            border: 2px solid rgba(230, 57, 70, 0.2);
+                            font-size: 1rem;
+                          "
+                        >
+                          DEVOWFS-202
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- OPTION 2: Gestion des Entreprises option Commerce et Marketing -->
+                    <div class="option" style="margin-bottom: 24px">
+                      <div
+                        class="option-header"
+                        style="
+                          display: flex;
+                          align-items: center;
+                          gap: 10px;
+                          margin-bottom: 16px;
+                          padding: 12px 16px;
+                          background: linear-gradient(
+                            90deg,
+                            rgba(69, 123, 157, 0.15),
+                            rgba(29, 53, 87, 0.05)
+                          );
+                          border-radius: 12px;
+                          border-left: 5px solid #9d4edd;
+                        "
+                      >
+                        <div style="font-size: 1.3rem">📈</div>
+                        <div>
+                          <h5
+                            style="
+                              margin: 0;
+                              font-weight: 800;
+                              color: #1d3557;
+                              font-size: 1.15rem;
+                            "
+                          >
+                            Gestion des Entreprises option Commerce et Marketing
+                          </h5>
+                          <div
+                            style="
+                              font-size: 0.85rem;
+                              color: #457b9d;
+                              margin-top: 4px;
+                            "
+                          >
+                            Marketing • Ventes • Stratégie commerciale
+                          </div>
+                        </div>
+                      </div>
+                      <div
+                        class="course-grid"
+                        style="
+                          display: grid;
+                          grid-template-columns: repeat(4, 1fr);
+                          gap: 10px;
+                        "
+                      >
+                        <div
+                          class="course-code"
+                          style="
+                            background: linear-gradient(
+                              135deg,
+                              rgba(157, 78, 221, 0.1),
+                              rgba(128, 0, 128, 0.05)
+                            );
+                            padding: 14px 8px;
+                            border-radius: 8px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 700;
+                            color: #9d4edd;
+                            border: 1px solid rgba(157, 78, 221, 0.2);
+                            font-size: 0.9rem;
+                          "
+                        >
+                          GEOCM-201
+                        </div>
+                        <div
+                          class="course-code"
+                          style="
+                            background: linear-gradient(
+                              135deg,
+                              rgba(157, 78, 221, 0.1),
+                              rgba(128, 0, 128, 0.05)
+                            );
+                            padding: 14px 8px;
+                            border-radius: 8px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 700;
+                            color: #9d4edd;
+                            border: 1px solid rgba(157, 78, 221, 0.2);
+                            font-size: 0.9rem;
+                          "
+                        >
+                          GEOCM-202
+                        </div>
+                        <div
+                          class="course-code"
+                          style="
+                            background: linear-gradient(
+                              135deg,
+                              rgba(157, 78, 221, 0.1),
+                              rgba(128, 0, 128, 0.05)
+                            );
+                            padding: 14px 8px;
+                            border-radius: 8px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 700;
+                            color: #9d4edd;
+                            border: 1px solid rgba(157, 78, 221, 0.2);
+                            font-size: 0.9rem;
+                          "
+                        >
+                          GEOCM-203
+                        </div>
+                        <div
+                          class="course-code"
+                          style="
+                            background: linear-gradient(
+                              135deg,
+                              rgba(157, 78, 221, 0.1),
+                              rgba(128, 0, 128, 0.05)
+                            );
+                            padding: 14px 8px;
+                            border-radius: 8px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 700;
+                            color: #9d4edd;
+                            border: 1px solid rgba(157, 78, 221, 0.2);
+                            font-size: 0.9rem;
+                          "
+                        >
+                          GEOCM-204
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- OPTION 3: Gestion des Entreprises option Comptabilité et Finance -->
+                    <div class="option" style="margin-bottom: 24px">
+                      <div
+                        class="option-header"
+                        style="
+                          display: flex;
+                          align-items: center;
+                          gap: 10px;
+                          margin-bottom: 16px;
+                          padding: 12px 16px;
+                          background: linear-gradient(
+                            90deg,
+                            rgba(69, 123, 157, 0.15),
+                            rgba(29, 53, 87, 0.05)
+                          );
+                          border-radius: 12px;
+                          border-left: 5px solid #00b4d8;
+                        "
+                      >
+                        <div style="font-size: 1.3rem">💰</div>
+                        <div>
+                          <h5
+                            style="
+                              margin: 0;
+                              font-weight: 800;
+                              color: #1d3557;
+                              font-size: 1.15rem;
+                            "
+                          >
+                            Gestion des Entreprises option Comptabilité et
+                            Finance
+                          </h5>
+                          <div
+                            style="
+                              font-size: 0.85rem;
+                              color: #457b9d;
+                              margin-top: 4px;
+                            "
+                          >
+                            Comptabilité • Finance • Analyse budgétaire
+                          </div>
+                        </div>
+                      </div>
+                      <div
+                        class="course-grid"
+                        style="
+                          display: grid;
+                          grid-template-columns: repeat(3, 1fr);
+                          gap: 10px;
+                        "
+                      >
+                        <div
+                          class="course-code"
+                          style="
+                            background: linear-gradient(
+                              135deg,
+                              rgba(0, 180, 216, 0.1),
+                              rgba(0, 119, 182, 0.05)
+                            );
+                            padding: 14px 8px;
+                            border-radius: 8px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 700;
+                            color: #0077b6;
+                            border: 1px solid rgba(0, 180, 216, 0.2);
+                            font-size: 0.9rem;
+                          "
+                        >
+                          GEOCF-201
+                        </div>
+                        <div
+                          class="course-code"
+                          style="
+                            background: linear-gradient(
+                              135deg,
+                              rgba(0, 180, 216, 0.1),
+                              rgba(0, 119, 182, 0.05)
+                            );
+                            padding: 14px 8px;
+                            border-radius: 8px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 700;
+                            color: #0077b6;
+                            border: 1px solid rgba(0, 180, 216, 0.2);
+                            font-size: 0.9rem;
+                          "
+                        >
+                          GEOCF-202
+                        </div>
+                        <div
+                          class="course-code"
+                          style="
+                            background: linear-gradient(
+                              135deg,
+                              rgba(0, 180, 216, 0.1),
+                              rgba(0, 119, 182, 0.05)
+                            );
+                            padding: 14px 8px;
+                            border-radius: 8px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 700;
+                            color: #0077b6;
+                            border: 1px solid rgba(0, 180, 216, 0.2);
+                            font-size: 0.9rem;
+                          "
+                        >
+                          GEOCF-203
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- OPTION 4: Gestion des Entreprises option Ressources Humaines -->
+                    <div class="option">
+                      <div
+                        class="option-header"
+                        style="
+                          display: flex;
+                          align-items: center;
+                          gap: 10px;
+                          margin-bottom: 16px;
+                          padding: 12px 16px;
+                          background: linear-gradient(
+                            90deg,
+                            rgba(69, 123, 157, 0.15),
+                            rgba(29, 53, 87, 0.05)
+                          );
+                          border-radius: 12px;
+                          border-left: 5px solid #ff9e00;
+                        "
+                      >
+                        <div style="font-size: 1.3rem">👥</div>
+                        <div>
+                          <h5
+                            style="
+                              margin: 0;
+                              font-weight: 800;
+                              color: #1d3557;
+                              font-size: 1.15rem;
+                            "
+                          >
+                            Gestion des Entreprises option Ressources Humaines
+                          </h5>
+                          <div
+                            style="
+                              font-size: 0.85rem;
+                              color: #457b9d;
+                              margin-top: 4px;
+                            "
+                          >
+                            Gestion du personnel • Recrutement • Formation
+                          </div>
+                        </div>
+                      </div>
+                      <div
+                        class="course-grid"
+                        style="display: flex; justify-content: center"
+                      >
+                        <div
+                          class="course-code"
+                          style="
+                            background: linear-gradient(
+                              135deg,
+                              rgba(255, 158, 0, 0.1),
+                              rgba(255, 183, 77, 0.05)
+                            );
+                            padding: 16px 24px;
+                            border-radius: 10px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 800;
+                            color: #ff6d00;
+                            border: 2px solid rgba(255, 158, 0, 0.2);
+                            font-size: 1rem;
+                            min-width: 180px;
+                          "
+                        >
+                          GEORH-201
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- RIGHT COL: NIVEAU TECHNICIEN (T) -->
+                <div class="col-lg-4">
+                  <div
+                    class="level-card t"
+                    style="
+                      background: linear-gradient(
+                        180deg,
+                        rgba(42, 157, 143, 0.05),
+                        rgba(38, 70, 83, 0.02)
+                      );
+                      border-radius: 16px;
+                      padding: 24px;
+                      border-left: 6px solid #2a9d8f;
+                      height: 100%;
+                      box-shadow: 0 10px 30px rgba(11, 27, 42, 0.08);
+                    "
+                  >
+                    <div
+                      class="level-header"
+                      style="
+                        display: flex;
+                        align-items: center;
+                        gap: 12px;
+                        margin-bottom: 20px;
+                        padding-bottom: 12px;
+                        border-bottom: 2px dashed rgba(42, 157, 143, 0.3);
+                      "
+                    >
+                      <div
+                        style="
+                          width: 36px;
+                          height: 36px;
+                          border-radius: 8px;
+                          background: #2a9d8f;
+                          display: flex;
+                          align-items: center;
+                          justify-content: center;
+                          color: white;
+                          font-weight: 800;
+                          font-size: 0.9rem;
+                        "
+                      >
+                        T
+                      </div>
+                      <h4
+                        style="
+                          margin: 0;
+                          font-weight: 800;
+                          color: #264653;
+                          font-size: 1.3rem;
+                        "
+                      >
+                        Niveau Technicien :
+                      </h4>
+                    </div>
+
+                    <!-- OPTION 1: Assistant Administratif option Commerce -->
+                    <div class="option" style="margin-bottom: 20px">
+                      <div
+                        class="option-header"
+                        style="
+                          margin-bottom: 12px;
+                          padding: 10px 14px;
+                          background: rgba(42, 157, 143, 0.1);
+                          border-radius: 10px;
+                        "
+                      >
+                        <h5
+                          style="
+                            margin: 0;
+                            font-weight: 700;
+                            color: #264653;
+                            font-size: 1rem;
+                          "
+                        >
+                          Assistant Administratif option Commerce
+                        </h5>
+                      </div>
+                      <div
+                        class="course-code"
+                        style="
+                          background: white;
+                          padding: 16px;
+                          border-radius: 10px;
+                          text-align: center;
+                          font-family: 'Courier New', monospace;
+                          font-weight: 800;
+                          color: #264653;
+                          border: 2px solid rgba(42, 157, 143, 0.2);
+                          font-size: 1rem;
+                          margin-bottom: 8px;
+                        "
+                      >
+                        AAOC-201
+                      </div>
+                    </div>
+
+                    <!-- OPTION 2: Assistant Administratif option Comptabilité -->
+                    <div class="option" style="margin-bottom: 20px">
+                      <div
+                        class="option-header"
+                        style="
+                          margin-bottom: 12px;
+                          padding: 10px 14px;
+                          background: rgba(42, 157, 143, 0.1);
+                          border-radius: 10px;
+                        "
+                      >
+                        <h5
+                          style="
+                            margin: 0;
+                            font-weight: 700;
+                            color: #264653;
+                            font-size: 1rem;
+                          "
+                        >
+                          Assistant Administratif option Comptabilité
+                        </h5>
+                      </div>
+                      <div
+                        class="course-code"
+                        style="
+                          background: white;
+                          padding: 16px;
+                          border-radius: 10px;
+                          text-align: center;
+                          font-family: 'Courier New', monospace;
+                          font-weight: 800;
+                          color: #264653;
+                          border: 2px solid rgba(42, 157, 143, 0.2);
+                          font-size: 1rem;
+                          margin-bottom: 8px;
+                        "
+                      >
+                        AAOCP-201
+                      </div>
+                    </div>
+
+                    <!-- OPTION 3: Assistant Administratif option Gestion -->
+                    <div class="option">
+                      <div
+                        class="option-header"
+                        style="
+                          margin-bottom: 12px;
+                          padding: 10px 14px;
+                          background: rgba(42, 157, 143, 0.1);
+                          border-radius: 10px;
+                        "
+                      >
+                        <h5
+                          style="
+                            margin: 0;
+                            font-weight: 700;
+                            color: #264653;
+                            font-size: 1rem;
+                          "
+                        >
+                          Assistant Administratif option Gestion
+                        </h5>
+                      </div>
+                      <div
+                        class="course-code"
+                        style="
+                          background: white;
+                          padding: 16px;
+                          border-radius: 10px;
+                          text-align: center;
+                          font-family: 'Courier New', monospace;
+                          font-weight: 800;
+                          color: #264653;
+                          border: 2px solid rgba(42, 157, 143, 0.2);
+                          font-size: 1rem;
+                        "
+                      >
+                        AAOG-201
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ==================== -->
+            <!-- 3ÈME ANNÉE -->
+            <!-- ==================== -->
+            <div class="year-container">
+              <!-- YEAR HEADER -->
+              <div
+                class="year-header"
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 16px;
+                  margin-bottom: 24px;
+                  padding-bottom: 16px;
+                  border-bottom: 3px solid #7209b7;
+                  position: relative;
+                "
+              >
+                <div
+                  class="year-badge"
+                  style="
+                    width: 50px;
+                    height: 50px;
+                    border-radius: 12px;
+                    background: linear-gradient(135deg, #7209b7, #3a0ca3);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: white;
+                    font-weight: 800;
+                    font-size: 1.4rem;
+                    box-shadow: 0 8px 20px rgba(114, 9, 183, 0.3);
+                    flex-shrink: 0;
+                  "
+                >
+                  3
+                </div>
+                <div>
+                  <h3
+                    style="
+                      margin: 0;
+                      font-weight: 800;
+                      color: var(--navy);
+                      font-size: 1.6rem;
+                    "
+                  >
+                    3ème Année :
+                  </h3>
+                </div>
+                <div style="margin-left: auto; display: flex; gap: 8px">
+                  <span
+                    class="level-indicator ts"
+                    style="
+                      background: linear-gradient(135deg, #457b9d, #1d3557);
+                      color: white;
+                      padding: 4px 12px;
+                      border-radius: 20px;
+                      font-size: 0.8rem;
+                      font-weight: 700;
+                    "
+                    >TS</span
+                  >
+                  <span
+                    class="level-indicator t"
+                    style="
+                      background: linear-gradient(135deg, #2a9d8f, #264653);
+                      color: white;
+                      padding: 4px 12px;
+                      border-radius: 20px;
+                      font-size: 0.8rem;
+                      font-weight: 700;
+                    "
+                    >T</span
+                  >
+                </div>
+              </div>
+
+              <!-- TWO-COLUMN LAYOUT FOR LEVELS -->
+              <div class="row g-4">
+                <!-- LEFT COL: NIVEAU TECHNICIEN SPÉCIALISÉ (TS) -->
+                <div class="col-lg-8">
+                  <div
+                    class="level-card ts"
+                    style="
+                      background: linear-gradient(
+                        180deg,
+                        rgba(69, 123, 157, 0.05),
+                        rgba(29, 53, 87, 0.02)
+                      );
+                      border-radius: 16px;
+                      padding: 24px;
+                      border-left: 6px solid #457b9d;
+                      height: 100%;
+                      box-shadow: 0 10px 30px rgba(11, 27, 42, 0.08);
+                    "
+                  >
+                    <div
+                      class="level-header"
+                      style="
+                        display: flex;
+                        align-items: center;
+                        gap: 12px;
+                        margin-bottom: 20px;
+                        padding-bottom: 12px;
+                        border-bottom: 2px dashed rgba(69, 123, 157, 0.3);
+                      "
+                    >
+                      <div
+                        style="
+                          width: 36px;
+                          height: 36px;
+                          border-radius: 8px;
+                          background: #457b9d;
+                          display: flex;
+                          align-items: center;
+                          justify-content: center;
+                          color: white;
+                          font-weight: 800;
+                          font-size: 0.9rem;
+                        "
+                      >
+                        TS
+                      </div>
+                      <h4
+                        style="
+                          margin: 0;
+                          font-weight: 800;
+                          color: #1d3557;
+                          font-size: 1.3rem;
+                        "
+                      >
+                        Niveau Technicien Spécialisé :
+                      </h4>
+                    </div>
+
+                    <!-- OPTION 1: Gestion des Entreprises option Commerce et Marketing (301-304) -->
+                    <div class="option" style="margin-bottom: 24px">
+                      <div
+                        class="option-header"
+                        style="
+                          display: flex;
+                          align-items: center;
+                          gap: 10px;
+                          margin-bottom: 16px;
+                          padding: 12px 16px;
+                          background: linear-gradient(
+                            90deg,
+                            rgba(69, 123, 157, 0.15),
+                            rgba(29, 53, 87, 0.05)
+                          );
+                          border-radius: 12px;
+                          border-left: 5px solid #9d4edd;
+                        "
+                      >
+                        <div style="font-size: 1.3rem">📊</div>
+                        <div>
+                          <h5
+                            style="
+                              margin: 0;
+                              font-weight: 800;
+                              color: #1d3557;
+                              font-size: 1.15rem;
+                            "
+                          >
+                            Gestion des Entreprises option Commerce et Marketing
+                          </h5>
+                          <div
+                            style="
+                              font-size: 0.85rem;
+                              color: #457b9d;
+                              margin-top: 4px;
+                            "
+                          >
+                            Niveau avancé • Stratégies marketing complexes
+                          </div>
+                        </div>
+                      </div>
+                      <div
+                        class="course-grid"
+                        style="
+                          display: grid;
+                          grid-template-columns: repeat(4, 1fr);
+                          gap: 10px;
+                        "
+                      >
+                        <div
+                          class="course-code"
+                          style="
+                            background: linear-gradient(
+                              135deg,
+                              rgba(157, 78, 221, 0.1),
+                              rgba(128, 0, 128, 0.05)
+                            );
+                            padding: 14px 8px;
+                            border-radius: 8px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 700;
+                            color: #9d4edd;
+                            border: 1px solid rgba(157, 78, 221, 0.2);
+                            font-size: 0.9rem;
+                          "
+                        >
+                          GEOCM-301
+                        </div>
+                        <div
+                          class="course-code"
+                          style="
+                            background: linear-gradient(
+                              135deg,
+                              rgba(157, 78, 221, 0.1),
+                              rgba(128, 0, 128, 0.05)
+                            );
+                            padding: 14px 8px;
+                            border-radius: 8px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 700;
+                            color: #9d4edd;
+                            border: 1px solid rgba(157, 78, 221, 0.2);
+                            font-size: 0.9rem;
+                          "
+                        >
+                          GEOCM-302
+                        </div>
+                        <div
+                          class="course-code"
+                          style="
+                            background: linear-gradient(
+                              135deg,
+                              rgba(157, 78, 221, 0.1),
+                              rgba(128, 0, 128, 0.05)
+                            );
+                            padding: 14px 8px;
+                            border-radius: 8px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 700;
+                            color: #9d4edd;
+                            border: 1px solid rgba(157, 78, 221, 0.2);
+                            font-size: 0.9rem;
+                          "
+                        >
+                          GEOCM-303
+                        </div>
+                        <div
+                          class="course-code"
+                          style="
+                            background: linear-gradient(
+                              135deg,
+                              rgba(157, 78, 221, 0.1),
+                              rgba(128, 0, 128, 0.05)
+                            );
+                            padding: 14px 8px;
+                            border-radius: 8px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 700;
+                            color: #9d4edd;
+                            border: 1px solid rgba(157, 78, 221, 0.2);
+                            font-size: 0.9rem;
+                          "
+                        >
+                          GEOCM-304
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- OPTION 2: Gestion des Entreprises option Comptabilité et Finance (301-303) -->
+                    <div class="option" style="margin-bottom: 24px">
+                      <div
+                        class="option-header"
+                        style="
+                          display: flex;
+                          align-items: center;
+                          gap: 10px;
+                          margin-bottom: 16px;
+                          padding: 12px 16px;
+                          background: linear-gradient(
+                            90deg,
+                            rgba(69, 123, 157, 0.15),
+                            rgba(29, 53, 87, 0.05)
+                          );
+                          border-radius: 12px;
+                          border-left: 5px solid #00b4d8;
+                        "
+                      >
+                        <div style="font-size: 1.3rem">📉</div>
+                        <div>
+                          <h5
+                            style="
+                              margin: 0;
+                              font-weight: 800;
+                              color: #1d3557;
+                              font-size: 1.15rem;
+                            "
+                          >
+                            Gestion des Entreprises option Comptabilité et
+                            Finance
+                          </h5>
+                          <div
+                            style="
+                              font-size: 0.85rem;
+                              color: #457b9d;
+                              margin-top: 4px;
+                            "
+                          >
+                            Expertise comptable • Analyse financière avancée
+                          </div>
+                        </div>
+                      </div>
+                      <div
+                        class="course-grid"
+                        style="
+                          display: grid;
+                          grid-template-columns: repeat(3, 1fr);
+                          gap: 10px;
+                        "
+                      >
+                        <div
+                          class="course-code"
+                          style="
+                            background: linear-gradient(
+                              135deg,
+                              rgba(0, 180, 216, 0.1),
+                              rgba(0, 119, 182, 0.05)
+                            );
+                            padding: 14px 8px;
+                            border-radius: 8px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 700;
+                            color: #0077b6;
+                            border: 1px solid rgba(0, 180, 216, 0.2);
+                            font-size: 0.9rem;
+                          "
+                        >
+                          GEOCF-301
+                        </div>
+                        <div
+                          class="course-code"
+                          style="
+                            background: linear-gradient(
+                              135deg,
+                              rgba(0, 180, 216, 0.1),
+                              rgba(0, 119, 182, 0.05)
+                            );
+                            padding: 14px 8px;
+                            border-radius: 8px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 700;
+                            color: #0077b6;
+                            border: 1px solid rgba(0, 180, 216, 0.2);
+                            font-size: 0.9rem;
+                          "
+                        >
+                          GEOCF-302
+                        </div>
+                        <div
+                          class="course-code"
+                          style="
+                            background: linear-gradient(
+                              135deg,
+                              rgba(0, 180, 216, 0.1),
+                              rgba(0, 119, 182, 0.05)
+                            );
+                            padding: 14px 8px;
+                            border-radius: 8px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 700;
+                            color: #0077b6;
+                            border: 1px solid rgba(0, 180, 216, 0.2);
+                            font-size: 0.9rem;
+                          "
+                        >
+                          GEOCF-303
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- OPTION 3: Gestion des Entreprises option Ressources Humaines (301) -->
+                    <div class="option">
+                      <div
+                        class="option-header"
+                        style="
+                          display: flex;
+                          align-items: center;
+                          gap: 10px;
+                          margin-bottom: 16px;
+                          padding: 12px 16px;
+                          background: linear-gradient(
+                            90deg,
+                            rgba(69, 123, 157, 0.15),
+                            rgba(29, 53, 87, 0.05)
+                          );
+                          border-radius: 12px;
+                          border-left: 5px solid #ff9e00;
+                        "
+                      >
+                        <div style="font-size: 1.3rem">👨‍💼</div>
+                        <div>
+                          <h5
+                            style="
+                              margin: 0;
+                              font-weight: 800;
+                              color: #1d3557;
+                              font-size: 1.15rem;
+                            "
+                          >
+                            Gestion des Entreprises option Ressources Humaines
+                          </h5>
+                          <div
+                            style="
+                              font-size: 0.85rem;
+                              color: #457b9d;
+                              margin-top: 4px;
+                            "
+                          >
+                            Gestion stratégique RH • Développement
+                            organisationnel
+                          </div>
+                        </div>
+                      </div>
+                      <div
+                        class="course-grid"
+                        style="display: flex; justify-content: center"
+                      >
+                        <div
+                          class="course-code"
+                          style="
+                            background: linear-gradient(
+                              135deg,
+                              rgba(255, 158, 0, 0.1),
+                              rgba(255, 183, 77, 0.05)
+                            );
+                            padding: 16px 24px;
+                            border-radius: 10px;
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-weight: 800;
+                            color: #ff6d00;
+                            border: 2px solid rgba(255, 158, 0, 0.2);
+                            font-size: 1rem;
+                            min-width: 180px;
+                          "
+                        >
+                          GEORH-301
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- RIGHT COL: NIVEAU TECHNICIEN (T) -->
+                <div class="col-lg-4">
+                  <div
+                    class="level-card t"
+                    style="
+                      background: linear-gradient(
+                        180deg,
+                        rgba(42, 157, 143, 0.05),
+                        rgba(38, 70, 83, 0.02)
+                      );
+                      border-radius: 16px;
+                      padding: 24px;
+                      border-left: 6px solid #2a9d8f;
+                      height: 100%;
+                      box-shadow: 0 10px 30px rgba(11, 27, 42, 0.08);
+                    "
+                  >
+                    <div
+                      class="level-header"
+                      style="
+                        display: flex;
+                        align-items: center;
+                        gap: 12px;
+                        margin-bottom: 20px;
+                        padding-bottom: 12px;
+                        border-bottom: 2px dashed rgba(42, 157, 143, 0.3);
+                      "
+                    >
+                      <div
+                        style="
+                          width: 36px;
+                          height: 36px;
+                          border-radius: 8px;
+                          background: #2a9d8f;
+                          display: flex;
+                          align-items: center;
+                          justify-content: center;
+                          color: white;
+                          font-weight: 800;
+                          font-size: 0.9rem;
+                        "
+                      >
+                        T
+                      </div>
+                      <h4
+                        style="
+                          margin: 0;
+                          font-weight: 800;
+                          color: #264653;
+                          font-size: 1.3rem;
+                        "
+                      >
+                        Niveau Technicien :
+                      </h4>
+                    </div>
+
+                    <!-- OPTION 1: Assistant Administratif option Commerce (301) -->
+                    <div class="option" style="margin-bottom: 20px">
+                      <div
+                        class="option-header"
+                        style="
+                          margin-bottom: 12px;
+                          padding: 10px 14px;
+                          background: rgba(42, 157, 143, 0.1);
+                          border-radius: 10px;
+                        "
+                      >
+                        <h5
+                          style="
+                            margin: 0;
+                            font-weight: 700;
+                            color: #264653;
+                            font-size: 1rem;
+                          "
+                        >
+                          Assistant Administratif option Commerce
+                        </h5>
+                      </div>
+                      <div
+                        class="course-code"
+                        style="
+                          background: white;
+                          padding: 16px;
+                          border-radius: 10px;
+                          text-align: center;
+                          font-family: 'Courier New', monospace;
+                          font-weight: 800;
+                          color: #264653;
+                          border: 2px solid rgba(42, 157, 143, 0.2);
+                          font-size: 1rem;
+                          margin-bottom: 8px;
+                        "
+                      >
+                        AAOC-301
+                      </div>
+                    </div>
+
+                    <!-- OPTION 2: Assistant Administratif option Comptabilité (301) -->
+                    <div class="option" style="margin-bottom: 20px">
+                      <div
+                        class="option-header"
+                        style="
+                          margin-bottom: 12px;
+                          padding: 10px 14px;
+                          background: rgba(42, 157, 143, 0.1);
+                          border-radius: 10px;
+                        "
+                      >
+                        <h5
+                          style="
+                            margin: 0;
+                            font-weight: 700;
+                            color: #264653;
+                            font-size: 1rem;
+                          "
+                        >
+                          Assistant Administratif option Comptabilité
+                        </h5>
+                      </div>
+                      <div
+                        class="course-code"
+                        style="
+                          background: white;
+                          padding: 16px;
+                          border-radius: 10px;
+                          text-align: center;
+                          font-family: 'Courier New', monospace;
+                          font-weight: 800;
+                          color: #264653;
+                          border: 2px solid rgba(42, 157, 143, 0.2);
+                          font-size: 1rem;
+                          margin-bottom: 8px;
+                        "
+                      >
+                        AAOCP-301
+                      </div>
+                    </div>
+
+                    <!-- OPTION 3: Assistant Administratif option Gestion (301) -->
+                    <div class="option">
+                      <div
+                        class="option-header"
+                        style="
+                          margin-bottom: 12px;
+                          padding: 10px 14px;
+                          background: rgba(42, 157, 143, 0.1);
+                          border-radius: 10px;
+                        "
+                      >
+                        <h5
+                          style="
+                            margin: 0;
+                            font-weight: 700;
+                            color: #264653;
+                            font-size: 1rem;
+                          "
+                        >
+                          Assistant Administratif option Gestion
+                        </h5>
+                      </div>
+                      <div
+                        class="course-code"
+                        style="
+                          background: white;
+                          padding: 16px;
+                          border-radius: 10px;
+                          text-align: center;
+                          font-family: 'Courier New', monospace;
+                          font-weight: 800;
+                          color: #264653;
+                          border: 2px solid rgba(42, 157, 143, 0.2);
+                          font-size: 1rem;
+                        "
+                      >
+                        AAOG-301
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== -->
+          <!-- ENHANCED COLOR LEGEND SYSTEM (PURE CSS) -->
+          <!-- ==================== -->
+          <div
+            class="legend-system card-surface mt-5"
+            style="
+              padding: 24px;
+              border-radius: 16px;
+              background: linear-gradient(
+                135deg,
+                rgba(11, 43, 74, 0.03),
+                rgba(11, 43, 74, 0.01)
+              );
+              border: 2px solid rgba(11, 43, 74, 0.05);
+            "
+          >
+            <div class="row align-items-center">
+              <div class="col-md-8">
+                <h4
+                  style="
+                    font-weight: 800;
+                    color: var(--navy);
+                    margin-bottom: 16px;
+                    font-size: 1.4rem;
+                  "
+                >
+                  🎨 Système de Codage Couleur • Légende Hiérarchique
+                </h4>
+
+                <div class="row g-3">
+                  <!-- Level Indicators -->
+                  <div class="col-12">
+                    <h6
+                      style="
+                        font-weight: 700;
+                        color: var(--navy);
+                        margin-bottom: 12px;
+                        font-size: 1rem;
+                      "
+                    >
+                      Niveaux Académiques :
+                    </h6>
+                    <div
+                      style="
+                        display: flex;
+                        gap: 16px;
+                        flex-wrap: wrap;
+                        margin-bottom: 20px;
+                      "
+                    >
+                      <div
+                        style="display: flex; align-items: center; gap: 10px"
+                      >
+                        <div
+                          style="
+                            width: 24px;
+                            height: 24px;
+                            border-radius: 6px;
+                            background: linear-gradient(
+                              135deg,
+                              #457b9d,
+                              #1d3557
+                            );
+                            border: 2px solid #1d3557;
+                          "
+                        ></div>
+                        <div>
+                          <div
+                            style="
+                              font-weight: 700;
+                              color: #1d3557;
+                              font-size: 0.95rem;
+                            "
+                          >
+                            Technicien Spécialisé (TS)
+                          </div>
+                          <div style="font-size: 0.85rem; color: var(--muted)">
+                            Formation avancée • Expertise technique
+                          </div>
+                        </div>
+                      </div>
+                      <div
+                        style="display: flex; align-items: center; gap: 10px"
+                      >
+                        <div
+                          style="
+                            width: 24px;
+                            height: 24px;
+                            border-radius: 6px;
+                            background: linear-gradient(
+                              135deg,
+                              #2a9d8f,
+                              #264653
+                            );
+                            border: 2px solid #264653;
+                          "
+                        ></div>
+                        <div>
+                          <div
+                            style="
+                              font-weight: 700;
+                              color: #264653;
+                              font-size: 0.95rem;
+                            "
+                          >
+                            Technicien (T)
+                          </div>
+                          <div style="font-size: 0.85rem; color: var(--muted)">
+                            Formation fondamentale • Compétences opérationnelles
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Year Colors -->
+                  <div class="col-12">
+                    <h6
+                      style="
+                        font-weight: 700;
+                        color: var(--navy);
+                        margin-bottom: 12px;
+                        font-size: 1rem;
+                      "
+                    >
+                      Années de Formation :
+                    </h6>
+                    <div
+                      style="
+                        display: flex;
+                        gap: 16px;
+                        flex-wrap: wrap;
+                        margin-bottom: 20px;
+                      "
+                    >
+                      <div
+                        style="display: flex; align-items: center; gap: 10px"
+                      >
+                        <div
+                          style="
+                            width: 20px;
+                            height: 20px;
+                            border-radius: 4px;
+                            background: linear-gradient(
+                              135deg,
+                              #e63946,
+                              #ff6b6b
+                            );
+                          "
+                        ></div>
+                        <div
+                          style="
+                            font-weight: 600;
+                            color: var(--navy);
+                            font-size: 0.9rem;
+                          "
+                        >
+                          1ère Année :
+                        </div>
+                      </div>
+                      <div
+                        style="display: flex; align-items: center; gap: 10px"
+                      >
+                        <div
+                          style="
+                            width: 20px;
+                            height: 20px;
+                            border-radius: 4px;
+                            background: linear-gradient(
+                              135deg,
+                              #f4a261,
+                              #e76f51
+                            );
+                          "
+                        ></div>
+                        <div
+                          style="
+                            font-weight: 600;
+                            color: var(--navy);
+                            font-size: 0.9rem;
+                          "
+                        >
+                          2ème Année :
+                        </div>
+                      </div>
+                      <div
+                        style="display: flex; align-items: center; gap: 10px"
+                      >
+                        <div
+                          style="
+                            width: 20px;
+                            height: 20px;
+                            border-radius: 4px;
+                            background: linear-gradient(
+                              135deg,
+                              #7209b7,
+                              #3a0ca3
+                            );
+                          "
+                        ></div>
+                        <div
+                          style="
+                            font-weight: 600;
+                            color: var(--navy);
+                            font-size: 0.9rem;
+                          "
+                        >
+                          3ème Année :
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Option Colors -->
+                  <div class="col-12">
+                    <h6
+                      style="
+                        font-weight: 700;
+                        color: var(--navy);
+                        margin-bottom: 12px;
+                        font-size: 1rem;
+                      "
+                    >
+                      Couleurs des Options (TS) :
+                    </h6>
+                    <div
+                      style="
+                        display: grid;
+                        grid-template-columns: repeat(2, 1fr);
+                        gap: 12px;
+                      "
+                    >
+                      <div
+                        style="display: flex; align-items: center; gap: 10px"
+                      >
+                        <div
+                          style="
+                            width: 16px;
+                            height: 16px;
+                            border-radius: 4px;
+                            background: #e63946;
+                          "
+                        ></div>
+                        <div style="font-size: 0.85rem; color: var(--muted)">
+                          Développement Digital
+                        </div>
+                      </div>
+                      <div
+                        style="display: flex; align-items: center; gap: 10px"
+                      >
+                        <div
+                          style="
+                            width: 16px;
+                            height: 16px;
+                            border-radius: 4px;
+                            background: #9d4edd;
+                          "
+                        ></div>
+                        <div style="font-size: 0.85rem; color: var(--muted)">
+                          Commerce & Marketing
+                        </div>
+                      </div>
+                      <div
+                        style="display: flex; align-items: center; gap: 10px"
+                      >
+                        <div
+                          style="
+                            width: 16px;
+                            height: 16px;
+                            border-radius: 4px;
+                            background: #00b4d8;
+                          "
+                        ></div>
+                        <div style="font-size: 0.85rem; color: var(--muted)">
+                          Comptabilité & Finance
+                        </div>
+                      </div>
+                      <div
+                        style="display: flex; align-items: center; gap: 10px"
+                      >
+                        <div
+                          style="
+                            width: 16px;
+                            height: 16px;
+                            border-radius: 4px;
+                            background: #ff9e00;
+                          "
+                        ></div>
+                        <div style="font-size: 0.85rem; color: var(--muted)">
+                          Ressources Humaines
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-4 text-center">
+                <div
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      rgba(11, 43, 74, 0.05),
+                      rgba(11, 43, 74, 0.02)
+                    );
+                    padding: 24px;
+                    border-radius: 12px;
+                    border: 2px dashed rgba(11, 43, 74, 0.1);
+                  "
+                >
+                  <div style="font-size: 3rem; margin-bottom: 12px">🎯</div>
+                  <h5
+                    style="
+                      font-weight: 800;
+                      color: var(--navy);
+                      margin-bottom: 8px;
+                    "
+                  >
+                    Navigation Intelligente
+                  </h5>
+                  <p
+                    style="
+                      font-size: 0.9rem;
+                      color: var(--muted);
+                      margin-bottom: 16px;
+                    "
+                  >
+                    Utilisez les filtres en haut pour afficher seulement les
+                    niveaux TS ou T
+                  </p>
+                  <div style="display: flex; flex-direction: column; gap: 8px">
+                    <a
+                      href="#filiere"
+                      class="btn btn-sm"
+                      style="
+                        background: transparent;
+                        color: var(--navy);
+                        border: 2px solid var(--navy);
+                        border-radius: 8px;
+                        font-weight: 600;
+                        padding: 8px 16px;
+                        text-decoration: none;
+                      "
+                    >
+                      Retour en haut
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INSCRIPTION FORM (UPDATED) -->
+      <section id="inscription" style="padding-top: 44px">
+        <div class="container-xl">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="section-title" style="text-align: left; margin: 0">
+              Inscription / Connexion
+            </h2>
+            <small style="color: var(--muted)"
+              >Créez un compte ou envoyez une demande</small
+            >
+          </div>
+
+          <div class="form-card card-surface">
+            <form action="#" method="post" novalidate>
+              <!-- Row for Prénom & Nom -->
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Prénom</label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    placeholder="Votre Prénom"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Nom</label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    placeholder="Votre Nom"
+                    required
+                  />
+                </div>
+              </div>
+
+              <!-- Row for Email & Téléphone -->
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Email</label>
+                  <input
+                    class="form-control"
+                    type="email"
+                    placeholder="email@example.com"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Téléphone</label>
+                  <input
+                    class="form-control"
+                    type="tel"
+                    placeholder="06XXXXXXXX"
+                    required
+                  />
+                </div>
+              </div>
+              <!--Row for psswrs-->
+              <!-- Simplified Password Row -->
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Mot de passe</label>
+                  <input
+                    class="form-control"
+                    type="password"
+                    name="password"
+                    placeholder="Choisissez un mot de passe"
+                    required
+                    minlength="6"
+                    title="Minimum 6 caractères"
+                  />
+                  <small class="form-text text-muted">
+                    Minimum 8 caractères
+                  </small>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Confirmer</label>
+                  <input
+                    class="form-control"
+                    type="password"
+                    name="confirm_password"
+                    placeholder="Répétez le mot de passe"
+                    required
+                    minlength="6"
+                  />
+                </div>
+              </div>
+              <!-- Row for Filière & Année -->
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Filière</label>
+                  <select class="form-select" required>
+                    <option selected disabled>Choisir...</option>
+                    <option>Développement Digital</option>
+                    <option>Gestion d'Entreprise</option>
+                    <option>Assistant Administratif</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Année souhaitée</label>
+                  <select class="form-select" required>
+                    <option selected disabled>Choisir...</option>
+                    <option>1ère année</option>
+                    <option>2ème année</option>
+                    <option>3ème année</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Horizontal Separator -->
+              <hr class="my-4" style="border-color: rgba(11, 27, 42, 0.1)" />
+
+              <!-- Button Row -->
+              <div
+                class="d-flex flex-wrap gap-3 justify-content-between align-items-center"
+              >
+                <div>
+                  <button
+                    type="submit"
+                    class="btn fw-bold"
+                    style="
+                      background: var(--gold);
+                      color: #072036;
+                      border-radius: 10px;
+                      padding: 10px 24px;
+                    "
+                  >
+                    Envoyer la demande
+                  </button>
+                  <button
+                    type="reset"
+                    class="btn btn-outline-secondary"
+                    style="border-radius: 10px; padding: 10px 24px"
+                  >
+                    Réinitialiser
+                  </button>
+                </div>
+                <small style="color: var(--muted)"
+                  >Créez un compte ou envoyez une demande</small
+                >
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- MORE (info) - UPDATED WITH WEATHER & STATISTICS -->
+      <section id="more" class="bg-light" style="padding-top: 44px">
+        <div class="container-xl">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="section-title" style="text-align: left; margin: 0">
+              Informations :
+            </h2>
+            <small style="color: var(--muted)">Données en temps réel</small>
+          </div>
+
+          <div class="row g-4">
+            <!-- WEATHER CARD (Casablanca) -->
+            <div class="col-md-5">
+              <div class="card-surface" style="height: 100%">
+                <div
+                  class="d-flex justify-content-between align-items-start mb-3"
+                >
+                  <h6 style="font-weight: 700; color: var(--navy); margin: 0">
+                    Météo - Casablanca
+                  </h6>
+                  <span
+                    style="
+                      background: linear-gradient(135deg, #4caf50, #8bc34a);
+                      color: white;
+                      padding: 4px 10px;
+                      border-radius: 20px;
+                      font-size: 0.8rem;
+                      font-weight: 600;
+                    "
+                    >LIVE</span
+                  >
+                </div>
+
+                <!-- Current Weather -->
+                <div class="text-center mb-4">
+                  <div
+                    style="
+                      font-size: 3rem;
+                      font-weight: 800;
+                      color: var(--navy);
+                      line-height: 1;
+                      margin-bottom: 10px;
+                    "
+                  >
+                    24°C
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: center;
+                      gap: 20px;
+                      font-size: 0.9rem;
+                      color: var(--muted);
+                    "
+                  >
+                    <div><strong>Vent:</strong> 12 km/h</div>
+                    <div><strong>Humidité:</strong> 65%</div>
+                  </div>
+                </div>
+
+                <!-- Weather Details -->
+                <div class="row g-2 mb-4">
+                  <div class="col-6">
+                    <div
+                      style="
+                        background: rgba(11, 43, 74, 0.05);
+                        padding: 10px;
+                        border-radius: 8px;
+                        text-align: center;
+                      "
+                    >
+                      <div style="font-size: 0.85rem; color: var(--muted)">
+                        Maximum
+                      </div>
+                      <div style="font-weight: 700; color: var(--navy)">
+                        26°C
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div
+                      style="
+                        background: rgba(11, 43, 74, 0.05);
+                        padding: 10px;
+                        border-radius: 8px;
+                        text-align: center;
+                      "
+                    >
+                      <div style="font-size: 0.85rem; color: var(--muted)">
+                        Minimum
+                      </div>
+                      <div style="font-weight: 700; color: var(--navy)">
+                        19°C
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div
+                      style="
+                        background: rgba(252, 163, 17, 0.1);
+                        padding: 10px;
+                        border-radius: 8px;
+                        text-align: center;
+                      "
+                    >
+                      <div style="font-size: 0.85rem; color: var(--muted)">
+                        Index UV
+                      </div>
+                      <div style="font-weight: 700; color: #072036">Modéré</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Forecast Table -->
+                <div>
+                  <h6
+                    style="
+                      font-weight: 700;
+                      color: var(--navy);
+                      margin-bottom: 12px;
+                      font-size: 0.95rem;
+                    "
+                  >
+                    Prévisions
+                  </h6>
+                  <div style="overflow: auto">
+                    <table
+                      class="table table-borderless"
+                      style="min-width: 300px; margin: 0"
+                    >
+                      <thead>
+                        <tr
+                          style="border-bottom: 1px solid rgba(11, 27, 42, 0.1)"
+                        >
+                          <th
+                            style="
+                              text-align: center;
+                              padding: 8px;
+                              font-weight: 600;
+                            "
+                          >
+                            Demain
+                          </th>
+                          <th
+                            style="
+                              text-align: center;
+                              padding: 8px;
+                              font-weight: 600;
+                            "
+                          >
+                            Mer.
+                          </th>
+                          <th
+                            style="
+                              text-align: center;
+                              padding: 8px;
+                              font-weight: 600;
+                            "
+                          >
+                            Jeu.
+                          </th>
+                          <th
+                            style="
+                              text-align: center;
+                              padding: 8px;
+                              font-weight: 600;
+                            "
+                          >
+                            Ven.
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td
+                            style="
+                              text-align: center;
+                              padding: 12px 8px;
+                              font-weight: 700;
+                              font-size: 1.1rem;
+                            "
+                          >
+                            25°C
+                          </td>
+                          <td
+                            style="
+                              text-align: center;
+                              padding: 12px 8px;
+                              font-weight: 700;
+                              font-size: 1.1rem;
+                            "
+                          >
+                            23°C
+                          </td>
+                          <td
+                            style="
+                              text-align: center;
+                              padding: 12px 8px;
+                              font-weight: 700;
+                              font-size: 1.1rem;
+                            "
+                          >
+                            22°C
+                          </td>
+                          <td
+                            style="
+                              text-align: center;
+                              padding: 12px 8px;
+                              font-weight: 700;
+                              font-size: 1.1rem;
+                            "
+                          >
+                            24°C
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- Weather Icon -->
+                <div class="text-center mt-3">
+                  <div style="font-size: 2.5rem">☀️</div>
+                  <div style="font-size: 0.85rem; color: var(--muted)">
+                    Ensoleillé
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STATISTICS CARD -->
+            <div class="col-md-7">
+              <div class="card-surface" style="height: 100%">
+                <!-- Site Statistics -->
+                <div class="mb-4">
+                  <h6
+                    style="
+                      font-weight: 700;
+                      color: var(--navy);
+                      margin-bottom: 16px;
+                    "
+                  >
+                    Statistiques du Site
+                  </h6>
+
+                  <div class="row g-3">
+                    <!-- Today's Visitors -->
+                    <div class="col-md-4">
+                      <div
+                        style="
+                          text-align: center;
+                          padding: 15px;
+                          background: linear-gradient(
+                            135deg,
+                            rgba(76, 175, 80, 0.1),
+                            rgba(139, 195, 74, 0.05)
+                          );
+                          border-radius: 10px;
+                        "
+                      >
+                        <div
+                          style="
+                            font-size: 2.2rem;
+                            font-weight: 800;
+                            color: var(--navy);
+                            line-height: 1;
+                            margin-bottom: 6px;
+                          "
+                        >
+                          527
+                        </div>
+                        <div style="font-size: 0.85rem; color: var(--muted)">
+                          Visiteurs aujourd'hui
+                        </div>
+                        <div
+                          style="
+                            margin-top: 6px;
+                            font-size: 0.75rem;
+                            color: #4caf50;
+                            font-weight: 600;
+                          "
+                        >
+                          <span style="display: inline-block; margin-right: 4px"
+                            >↑</span
+                          >
+                          10% vs hier
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Weekly Visitors -->
+                    <div class="col-md-4">
+                      <div
+                        style="
+                          text-align: center;
+                          padding: 15px;
+                          background: linear-gradient(
+                            135deg,
+                            rgba(156, 39, 176, 0.1),
+                            rgba(233, 30, 99, 0.05)
+                          );
+                          border-radius: 10px;
+                        "
+                      >
+                        <div
+                          style="
+                            font-size: 2.2rem;
+                            font-weight: 800;
+                            color: var(--navy);
+                            line-height: 1;
+                            margin-bottom: 6px;
+                          "
+                        >
+                          1,625
+                        </div>
+                        <div style="font-size: 0.85rem; color: var(--muted)">
+                          Visiteurs cette semaine
+                        </div>
+                        <div
+                          style="
+                            margin-top: 6px;
+                            font-size: 0.75rem;
+                            color: #9c27b0;
+                            font-weight: 600;
+                          "
+                        >
+                          <span style="display: inline-block; margin-right: 4px"
+                            >↑</span
+                          >
+                          8% vs sem. dernière
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Monthly Visitors -->
+                    <div class="col-md-4">
+                      <div
+                        style="
+                          text-align: center;
+                          padding: 15px;
+                          background: linear-gradient(
+                            135deg,
+                            rgba(252, 163, 17, 0.1),
+                            rgba(255, 184, 107, 0.05)
+                          );
+                          border-radius: 10px;
+                        "
+                      >
+                        <div
+                          style="
+                            font-size: 2.2rem;
+                            font-weight: 800;
+                            color: var(--navy);
+                            line-height: 1;
+                            margin-bottom: 6px;
+                          "
+                        >
+                          8,364
+                        </div>
+                        <div style="font-size: 0.85rem; color: var(--muted)">
+                          Visiteurs ce mois
+                        </div>
+                        <div
+                          style="
+                            margin-top: 6px;
+                            font-size: 0.75rem;
+                            color: var(--gold);
+                            font-weight: 600;
+                          "
+                        >
+                          <span style="display: inline-block; margin-right: 4px"
+                            >↑</span
+                          >
+                          15% vs mois dernier
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Active Users -->
+                <div>
+                  <h6
+                    style="
+                      font-weight: 700;
+                      color: var(--navy);
+                      margin-bottom: 16px;
+                    "
+                  >
+                    Utilisateurs actifs
+                  </h6>
+
+                  <div class="row g-3">
+                    <!-- Active Students -->
+                    <div class="col-md-6">
+                      <div
+                        style="
+                          padding: 20px;
+                          background: linear-gradient(
+                            135deg,
+                            rgba(11, 43, 74, 0.08),
+                            rgba(11, 43, 74, 0.04)
+                          );
+                          border-radius: 10px;
+                          border-left: 4px solid var(--gold);
+                        "
+                      >
+                        <div
+                          style="
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                            margin-bottom: 10px;
+                          "
+                        >
+                          <div style="font-weight: 600; color: var(--navy)">
+                            Étudiants connectés
+                          </div>
+                          <div
+                            style="
+                              width: 10px;
+                              height: 10px;
+                              border-radius: 50%;
+                              background: #4caf50;
+                              animation: pulse 2s infinite;
+                            "
+                          ></div>
+                        </div>
+                        <div
+                          style="
+                            font-size: 2.5rem;
+                            font-weight: 800;
+                            color: var(--navy);
+                            line-height: 1;
+                          "
+                        >
+                          342
+                        </div>
+                        <div
+                          style="
+                            font-size: 0.85rem;
+                            color: var(--muted);
+                            margin-top: 8px;
+                          "
+                        >
+                          <span style="color: #4caf50; font-weight: 600"
+                            >+24</span
+                          >
+                          depuis 1h
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Active Trainers -->
+                    <div class="col-md-6">
+                      <div
+                        style="
+                          padding: 20px;
+                          background: linear-gradient(
+                            135deg,
+                            rgba(11, 43, 74, 0.08),
+                            rgba(11, 43, 74, 0.04)
+                          );
+                          border-radius: 10px;
+                          border-left: 4px solid #9c27b0;
+                        "
+                      >
+                        <div
+                          style="
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                            margin-bottom: 10px;
+                          "
+                        >
+                          <div style="font-weight: 600; color: var(--navy)">
+                            Formateurs actifs
+                          </div>
+                          <div
+                            style="
+                              width: 10px;
+                              height: 10px;
+                              border-radius: 50%;
+                              background: #9c27b0;
+                              animation: pulse 2s infinite;
+                            "
+                          ></div>
+                        </div>
+                        <div
+                          style="
+                            font-size: 2.5rem;
+                            font-weight: 800;
+                            color: var(--navy);
+                            line-height: 1;
+                          "
+                        >
+                          31
+                        </div>
+                        <div
+                          style="
+                            font-size: 0.85rem;
+                            color: var(--muted);
+                            margin-top: 8px;
+                          "
+                        >
+                          Tous les formateurs présents
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Progress Bar -->
+                  <div
+                    style="
+                      margin-top: 20px;
+                      padding: 15px;
+                      background: rgba(11, 43, 74, 0.03);
+                      border-radius: 10px;
+                    "
+                  >
+                    <div
+                      style="
+                        display: flex;
+                        justify-content: space-between;
+                        margin-bottom: 6px;
+                      "
+                    >
+                      <div
+                        style="
+                          font-size: 0.85rem;
+                          font-weight: 600;
+                          color: var(--navy);
+                        "
+                      >
+                        Taux d'engagement
+                      </div>
+                      <div
+                        style="
+                          font-size: 0.85rem;
+                          font-weight: 600;
+                          color: var(--gold);
+                        "
+                      >
+                        78%
+                      </div>
+                    </div>
+                    <div
+                      style="
+                        height: 8px;
+                        background: rgba(11, 43, 74, 0.1);
+                        border-radius: 4px;
+                        overflow: hidden;
+                      "
+                    >
+                      <div
+                        style="
+                          width: 78%;
+                          height: 100%;
+                          background: linear-gradient(
+                            90deg,
+                            var(--gold),
+                            #ffb86b
+                          );
+                          border-radius: 4px;
+                        "
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" style="padding-top: 44px">
+        <div class="container-xl">
+          <div class="card-surface">
+            <div class="row align-items-center">
+              <div class="col-md-7">
+                <h3 style="margin-bottom: 8px">Contactez-nous</h3>
+                <p style="color: var(--muted); margin-bottom: 8px">
+                  Institut Spécialisé de Technologie Appliquée — Roches Noires
+                </p>
+                <p style="margin: 0.2rem 0">
+                  <strong>Adresse:</strong> 33 rue Zoubeir Bnou El Aouam Hay
+                  roches noires Casablanca - Maroc
+                </p>
+                <p style="margin: 0.2rem 0"><strong>Tél:</strong> 05XXXXXXXX</p>
+                <p style="margin: 0.2rem 0">
+                  <strong>Email:</strong> contact@istarncasa.com
+                </p>
+              </div>
+              <div class="col-md-5 text-md-end" style="padding-top: 12px">
+                <a href="#" style="display: inline-block; margin: 6px"
+                  ><img src="img/facebook.png" width="36" alt="facebook"
+                /></a>
+                <a href="#" style="display: inline-block; margin: 6px"
+                  ><img src="img/x.png" width="36" alt="X"
+                /></a>
+                <a href="#" style="display: inline-block; margin: 6px"
+                  ><img src="img/linkedin.png" width="36" alt="linkedin"
+                /></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container-xl">
+        <div class="row">
+          <div class="col-md-8">
+            <h4 style="margin-bottom: 6px; color: #fff">
+              Établissement : INSTITUT SPÉCIALISÉ DE TECHNOLOGIE APPLIQUÉE
+              ROCHES NOIRES
+            </h4>
+            <small
+              >DR CASABLANCA-SETTAT — Adresse: 33 rue Zoubeir Bnou El Aouam Hay
+              roches noires Casablanca - Maroc</small
+            >
+            <p style="margin-top: 12px">
+              Tel : 05XXXXXXXX | Email : contact@istarncasa.com
+            </p>
+          </div>
+          <div class="col-md-4 text-md-end">
+            <small
+              >©️ <strong>ISTA Roches Noires</strong> — Tous droits
+              réservés</small
+            >
+            <div style="margin-top: 10px">
+              <small style="color: #9fb6cf">Version: 1.0 • 2026</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS (for navbar collapse only) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
